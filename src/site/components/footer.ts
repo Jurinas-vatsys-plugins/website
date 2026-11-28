@@ -12,6 +12,11 @@ export const footer = (): string => html`
         <a ${external(links.github)}>GitHub</a>
       </div>
       <div class="footer-column">
+        <h2 ${text("footerPlugins")}</h2>
+        <a href="docs.html" ${text("footerDocs")}</a>
+        <a href="legal.html" ${text("footerLegal")}</a>
+      </div>
+      <div class="footer-column">
         <h2 ${text("footerContact")}</h2>
         <a href="mailto:${links.mailDevelopment}">${links.mailDevelopment}</a>
         <a href="mailto:${links.mailGeneral}">${links.mailGeneral}</a>

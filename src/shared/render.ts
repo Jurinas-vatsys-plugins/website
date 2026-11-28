@@ -6,6 +6,7 @@
  */
 import { defaultAsset, type Plugin, type PluginList, type Release } from "./api.ts";
 import { copy, fill } from "./copy.ts";
+import { docsHref, unblockHref } from "./docs-index.ts";
 import { displayName, escapeHtml, formatDate, formatNumber, formatRelative, formatSize } from "./format.ts";
 import { icon } from "../site/components/icon.ts";
 
@@ -89,17 +90,9 @@ export const loadingCards = (count = 3): string =>
 export const loadError = (): string =>
   `<div class="plugins-error"><p>${copy.loadFailed}</p><button class="button button-primary" type="button" data-retry>${copy.retry}</button></div>`;
 
-/** Unblocking downloaded DLLs, from the drag-and-zoom README. Shown under the list and each plugin. */
-export const loadingTip = (): string => `<details class="tip-card">
-  <summary>${icon("alert")}<span>${copy.tipTitle}</span>${icon("chevron")}</summary>
-  <div class="tip-body">
-    <p>${copy.tipBody}</p>
-    <ol>${copy.tipSteps}</ol>
-    <p>${copy.tipZip}</p>
-    <p>${copy.tipPowershell}</p>
-    <pre><code>${escapeHtml(copy.tipCommand)}</code></pre>
-  </div>
-</details>`;
+/** Points at the fix for blocked DLLs on docs.html. Shown under the list and in each plugin's files. */
+export const helpNote = (): string =>
+  `<p class="help-note">${icon("alert")}<span>${copy.helpNote}</span> <a href="${unblockHref}"><span>${copy.helpLink}</span>${icon("chevron")}</a></p>`;
 
 /* ---------- Status line ---------- */
 
@@ -145,6 +138,7 @@ export const pluginDetail = (plugin: Plugin): string => {
   const meta = release
     ? `<p class="detail-meta"><span class="pill">v${escapeHtml(release.version)}</span>${released(release)}</p>`
     : `<p class="detail-meta"><span class="pill pill-muted">${copy.comingSoon}</span></p>`;
+  const docs = docsHref(plugin.name);
   const hero = `<a class="product-link back-link" href="index.html#plugins">${icon("chevron-back")}<span>${copy.backToAll}</span></a>
   <header class="detail-hero reveal">
     ${pluginIcon("plugin-icon plugin-icon-large")}
@@ -154,12 +148,13 @@ export const pluginDetail = (plugin: Plugin): string => {
     <div class="detail-actions">
       ${release ? downloadButton(release) : ""}
       ${release ? `<a class="product-link" ${externalLink(release.url)}><span>${copy.releaseNotes}</span>${icon("external")}</a>` : ""}
+      ${docs ? `<a class="product-link" href="${docs}"><span>${copy.docs}</span>${icon("chevron")}</a>` : ""}
       <a class="product-link" ${externalLink(plugin.repo_url)}><span>${copy.viewOnGithub}</span>${icon("external")}</a>
     </div>
   </header>`;
   if (!release) return `${hero}<section class="detail-card reveal"><p class="detail-empty">${copy.noRelease}</p></section>`;
   return `${hero}
-  <section class="detail-card reveal" aria-labelledby="files-title"><h2 id="files-title">${copy.filesTitle}</h2>${fileList(release)}${release.assets.length ? loadingTip() : ""}</section>`;
+  <section class="detail-card reveal" aria-labelledby="files-title"><h2 id="files-title">${copy.filesTitle}</h2>${fileList(release)}${release.assets.length ? helpNote() : ""}</section>`;
 };
 
 export const detailMessage = (name?: string): string => `<header class="detail-hero detail-missing">
