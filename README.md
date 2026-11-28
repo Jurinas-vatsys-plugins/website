@@ -38,12 +38,22 @@ src/
   shared/          used by both the build and the browser
     api.ts         plugin API types and requests
     render.ts      HTML for plugin cards, the status line and the plugin page
-    copy.ts        all page text
-  site/            page templates (index.html, plugin.html), header, footer
+    copy.ts        short page text: headings, buttons, status messages
+    docs-index.ts  which plugins have a section on docs.html
+  site/            page templates (index, plugin, docs, legal), header, footer
+    content/       the long text of docs.html and legal.html
   styles/          the CSS, one module per area; index.ts sets the order
   client/          browser scripts, bundled into js/main.js
   build/           build script and the html/css template helpers
 ```
+
+`docs.html` explains how to install the plugins, how to unblock a DLL Windows has blocked, and how
+to use each plugin. Its text is written by hand from each repository's README, so update
+`src/site/content/docs.ts` when a README changes in a way users would notice. A new plugin's section
+also needs its id in `src/shared/docs-index.ts`, which adds a Documentation link to its plugin page.
+
+`legal.html` is the legal notice for vatSys64 and the other plugins. The same text is kept as
+Markdown outside this repository; change both together.
 
 `plugin.html?name=<repo>` shows one plugin. It works for any repository in the organization,
 including ones added after the last build.

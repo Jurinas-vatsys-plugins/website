@@ -7,6 +7,7 @@ export const header = (): string => html`
     <nav class="nav shell" ${label("primaryNavLabel")}>
       <a class="brand" href="index.html">${icon("vatsys")}<span ${text("brand")}</span></a>
       <div class="nav-right">
+        <a class="nav-link" href="docs.html" ${text("navDocs")}</a>
         <a class="nav-link" ${external(links.homepage)}><span ${text("navHomepage")}</span> ${icon("external")}</a>
         <button class="theme-button" type="button" ${label("themeLabel")}><span class="theme-icon" aria-hidden="true">${icon("moon")}</span></button>
       </div>

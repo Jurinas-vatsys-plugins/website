@@ -1,6 +1,6 @@
 import type { CopyKey } from "../shared/copy.ts";
 
-export type PageId = "home" | "plugin";
+export type PageId = "home" | "plugin" | "docs" | "legal";
 
 export type PageMeta = {
   id: PageId;
@@ -22,6 +22,18 @@ export const pages: Record<PageId, PageMeta> = {
     file: "plugin.html",
     titleKey: "pluginPageTitle",
     description: "Download and release notes for a vatSys plugin.",
+  },
+  docs: {
+    id: "docs",
+    file: "docs.html",
+    titleKey: "docsTitle",
+    description: "How to install Jurina's vatSys plugins, fix a plugin that won't load, and use each one.",
+  },
+  legal: {
+    id: "legal",
+    file: "legal.html",
+    titleKey: "legalTitle",
+    description: "Legal notice for vatSys64 and Jurina's other unofficial vatSys plugins.",
   },
 };
 
