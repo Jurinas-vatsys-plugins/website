@@ -2,7 +2,7 @@ import { external, html, label, text } from "../../build/html.ts";
 import { links } from "../config.ts";
 import { icon } from "./icon.ts";
 
-export const footer = (): string => html`
+export const footer = (root = ""): string => html`
   <footer class="site-footer shell">
     <div class="footer-directory" ${label("footerLabel")}>
       <div class="footer-column">
@@ -13,8 +13,8 @@ export const footer = (): string => html`
       </div>
       <div class="footer-column">
         <h2 ${text("footerPlugins")}</h2>
-        <a href="docs.html" ${text("footerDocs")}</a>
-        <a href="legal.html" ${text("footerLegal")}</a>
+        <a href="${root}docs.html" ${text("footerDocs")}</a>
+        <a href="${root}legal.html" ${text("footerLegal")}</a>
       </div>
       <div class="footer-column">
         <h2 ${text("footerContact")}</h2>

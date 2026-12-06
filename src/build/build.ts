@@ -20,6 +20,7 @@ import { homePage } from "../site/pages/home.ts";
 import { pluginPage } from "../site/pages/plugin.ts";
 import { docsPage } from "../site/pages/docs.ts";
 import { legalPage } from "../site/pages/legal.ts";
+import { cnDocsFiles } from "../site/pages/doc-cn.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const dist = join(root, "dist");
@@ -81,6 +82,8 @@ const assets: Assets = {
 
 const pages = { "index.html": homePage, "plugin.html": pluginPage, "docs.html": docsPage, "legal.html": legalPage };
 for (const [file, render] of Object.entries(pages)) await write(file, render(assets, snapshot));
+const extraPages = cnDocsFiles(assets);
+for (const [file, contents] of Object.entries(extraPages)) await write(file, contents);
 
-const summary = [...files.keys(), ...Object.keys(pages)].map((path) => `  ${path}`).join("\n");
+const summary = [...files.keys(), ...Object.keys(pages), ...Object.keys(extraPages)].map((path) => `  ${path}`).join("\n");
 console.log(`Built dist/ in ${Math.round(performance.now() - started)} ms\n${summary}`);
