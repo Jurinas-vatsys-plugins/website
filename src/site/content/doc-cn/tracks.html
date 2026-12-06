@@ -1,0 +1,126 @@
+<h3 id="overview">概述</h3>
+<p>航迹（Track）是航空器位置的图形化表示，提供航空器的关键信息，并可通过鼠标操作记录新信息。</p>
+<p>航迹可以由以下要素组合而成：</p>
+<ul><li>航迹符号</li>
+<li>引线</li>
+<li>航迹标牌</li>
+<li>短程航路探测</li>
+<li>速度矢量</li>
+<li>历史尾迹</li>
+</ul>
+<img src="img/track_diagram.png" alt="飞行计划航迹示意图">
+<h3 id="track-states">航迹状态</h3>
+<p>航迹可以呈现为多种状态。当前状态会影响所显示的航迹和标牌类型及其颜色。进程单也会按对应的航迹状态着色。</p>
+<p>航迹状态由<a href="fdr.html#states-and-evolution">飞行计划状态</a>与该航班和你<a href="settings.html#sectors">所选扇区</a>的相关性共同决定。</p>
+<table><thead>
+<tr><th>状态</th><th>含义</th><th>航迹颜色<br>（默认 Profile）</th></tr>
+</thead>
+<tbody>
+<tr><td>Jurisdiction（管辖）</td><td>由你管制</td><td><span class="cn-swatch" style="--swatch:#c8ffc8"></span></td></tr>
+<tr><td>Announced（通告）</td><td>即将影响你的扇区<br>（FDR 尚未起飞，或从相邻空域进入）</td><td><span class="cn-swatch" style="--swatch:#0000bc"></span></td></tr>
+<tr><td>Handover In（移入）</td><td>有移交提交给你</td><td><span class="cn-swatch" style="--swatch:#ffcd69">（闪烁）</span></td></tr>
+<tr><td>Handover Out（移出）</td><td>你提出的移交</td><td><span class="cn-swatch" style="--swatch:#ffcd69"></span></td></tr>
+<tr><td>Post Jurisdiction（移交后）</td><td>移出的移交已被接受</td><td><span class="cn-swatch cn-swatch-dark" style="--swatch:#000">（闪烁）</span></td></tr>
+<tr><td>Preactive（预激活）</td><td>FDR 尚未激活（仅用于进程单状态）</td><td><span class="cn-swatch" style="--swatch:#fff"></span></td></tr>
+<tr><td>Ghost Jurisdiction（影子管辖）</td><td>由另一名管制员管制，且其扇区也是你所选的扇区之一<br>（影子模式，Shadow Mode）</td><td><span class="cn-swatch" style="--swatch:#faffc8"></span></td></tr>
+<tr><td>Non Jurisdiction（非管辖）</td><td>其他所有航迹</td><td><span class="cn-swatch" style="--swatch:#000"></span></td></tr>
+</tbody>
+</table>
+<p>对某条航迹使用单独快速查看（Individual Quick-Look，IQL）工具时，航迹颜色会改变：</p>
+<table><thead>
+<tr><th>状态</th><th>Eurocat Australia 颜色<br>（默认 Profile）</th></tr>
+</thead>
+<tbody>
+<tr><td>Jurisdiction（管辖）</td><td><span class="cn-swatch" style="--swatch:#0f0"></span></td></tr>
+<tr><td>其他</td><td><span class="cn-swatch" style="--swatch:#fff"></span></td></tr>
+</tbody>
+</table>
+<p>IQL 会对单条航迹停用过滤器。</p>
+<p>航迹颜色的亮度可以在<a href="settings.html#display">显示设置</a>窗口中调整。</p>
+<h3 id="track-symbols">航迹符号</h3>
+<p>航迹符号表示航空器的位置及该信息的来源。</p>
+<p>航迹符号的位置取自 vatSys 可用的最佳信息源，优先顺序如下：</p>
+<ul><li>雷达（SSR）</li>
+<li>ADS-B</li>
+<li>飞行计划推算位置</li>
+</ul>
+<p>航迹符号的形状表示位置信息的来源以及特殊 SSR 编码。</p>
+<table class="cn-symbols"><thead>
+<tr><th>航迹</th><th>符号（默认 Profile）</th><th>航迹</th><th>符号（默认 Profile）</th></tr>
+</thead>
+<tbody>
+<tr><td>一次雷达</td><td><img src="img/tracks/pri.png" alt="一次雷达符号"></td><td>二次雷达</td><td><img src="img/tracks/radar.png" alt="二次雷达符号"></td></tr>
+<tr><td>雷达外推位置（coast）</td><td><img src="img/tracks/radar_coast.png" alt="雷达外推符号"></td><td>SSR 编码 0001</td><td><img src="img/tracks/0001.png" alt="特殊符号 1"></td></tr>
+<tr><td>SSR 编码 0100</td><td><img src="img/tracks/0100.png" alt="特殊符号 2"></td><td>SSR 编码 1200</td><td><img src="img/tracks/vfr.png" alt="特殊符号 3"></td></tr>
+<tr><td>SSR 编码 2000</td><td><img src="img/tracks/ifr.png" alt="特殊符号 4"></td><td>ADS-B</td><td><img src="img/tracks/adsb.png" alt="ADS-B 符号"></td></tr>
+<tr><td>ADS-B 外推位置（coast）</td><td><img src="img/tracks/adsb_coast.png" alt="ADS-B 外推符号"></td><td>已取消</td><td><img src="img/tracks/cancelled.png" alt="已取消符号"></td></tr>
+<tr><td>飞行计划</td><td><img src="img/tracks/fp.png" alt="飞行计划符号"></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p>同时探测到一次回波和二次回波时，会显示合成航迹。</p>
+<img src="img/tracks/combined.png" alt="合成航迹符号">
+<p>航空器启用应答机的 IDENT（识别）功能时，航迹符号会以青色闪烁。</p>
+<img src="img/tracks/ident.gif" alt="识别符号">
+<p>当雷达不再探测到某条航迹时，会显示“雷达航迹已取消”符号。历史尾迹会在每次屏幕更新时逐个移除，历史尾迹全部移除后，已取消符号才会消失。</p>
+<h3 id="track-label">标牌</h3>
+<p>除被过滤的航迹和一次雷达航迹外，所有航迹都会显示航迹标牌。航迹标牌通过引线与对应的航迹符号相连。</p>
+<p>在航迹符号或标牌中的高度栏上<code>右键单击</code>，可以调整标牌相对于航迹符号的位置。标牌之间的绘制顺序需要手动调整，避免互相重叠遮挡。</p>
+<p>显示哪种标牌，取决于该航迹可用的信息，以及单条航迹和全局的航迹显示设置。</p>
+<p><strong>注意：</strong>以下所有表格和示意图仅针对默认 Profile（Eurocat Australia），不过其中的标牌项也可能用于其他 Profile。</p>
+<table><thead>
+<tr><th>标牌类型</th><th>航迹</th><th>项目（默认 Profile）</th></tr>
+</thead>
+<tbody>
+<tr><td>Limited（简略）</td><td>未相关的雷达或 ADS-B 航迹</td><td><table class="cn-label"><tr><td>EMG</td><td>WARN</td><td></td><td></td><td></td><td></td></tr><tr><td>CALLSIGN</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>LVL</td><td></td><td></td><td></td><td></td><td></td></tr></table></td></tr>
+<tr><td>Quick-Tag（快速标记）</td><td>带快速标记的未相关雷达或 ADS-B 航迹</td><td><table class="cn-label"><tr><td>C</td><td>EMG</td><td>WARN</td><td></td><td></td><td></td></tr><tr><td>CALLSIGN</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>LVL</td><td>&gt;</td><td>CFL</td><td>GS</td><td></td><td></td></tr><tr><td>OPDATA</td><td></td><td></td><td></td><td></td><td></td></tr></table></td></tr>
+<tr><td>Normal（标准）</td><td>已相关航迹或飞行计划航迹</td><td><table class="cn-label"><tr><td>CPDLCMSG</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>C</td><td>RWY</td><td>EMG</td><td>WARN</td><td></td><td></td></tr><tr><td>CALLSIGN</td><td></td><td>+</td><td>W</td><td>*</td><td></td></tr><tr><td>LVL</td><td>&gt;</td><td>CFL</td><td>F</td><td>GS</td><td>b</td></tr><tr><td>WXL</td><td></td><td>CLL</td><td></td><td>WXR</td><td></td></tr><tr><td>OPDATA</td><td></td><td></td><td></td><td></td><td></td></tr></table></td></tr>
+<tr><td>Extended（扩展）</td><td>开启扩展标牌的已相关航迹或飞行计划航迹</td><td><table class="cn-label"><tr><td>CPDLCMSG</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>C</td><td>RWY</td><td>EMG</td><td>WARN</td><td></td><td></td></tr><tr><td>CALLSIGN</td><td></td><td>+</td><td>W</td><td>*</td><td></td></tr><tr><td>LVL</td><td>&gt;</td><td>CFL</td><td>F</td><td>GS</td><td>b</td></tr><tr><td>WXL</td><td></td><td>CLL</td><td></td><td>WXR</td><td></td></tr><tr><td>ADES</td><td></td><td>ATYPE</td><td></td><td>N</td><td></td></tr><tr><td>OPDATA</td><td></td><td></td><td></td><td></td><td></td></tr></table></td></tr>
+<tr><td>Extended - Shared（扩展 - 分时）</td><td>同时开启扩展标牌和分时标牌的已相关航迹或飞行计划航迹</td><td><table class="cn-label"><tr><td>CPDLCMSG</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>C</td><td>RWY</td><td>EMG</td><td>WARN</td><td></td><td></td></tr><tr><td>CALLSIGN</td><td></td><td>+</td><td>W</td><td>*</td><td></td></tr><tr><td>LVL</td><td>&gt;</td><td>CFL</td><td>F</td><td>GS</td><td>b</td></tr><tr><td>WXL</td><td></td><td>CLL</td><td></td><td>WXR</td><td></td></tr><tr><td>NEXT</td><td></td><td></td><td>NEXT+1</td><td></td><td></td></tr><tr><td>OPDATA</td><td></td><td></td><td></td><td></td><td></td></tr></table></td></tr>
+</tbody>
+</table>
+<table><thead>
+<tr><th>标牌字段</th><th>内容</th><th>操作</th></tr>
+</thead>
+<tbody>
+<tr><td><code>CPDLCMSG</code></td><td>当前未确认的 CPDLC 消息</td><td><code>左键单击</code>打开 CPDLC 菜单。<code>中键单击</code>切换显示。<code>右键单击</code>打开 CPDLC 编辑窗口。</td></tr>
+<tr><td><code>C</code></td><td>可切换的协调提示</td><td><code>中键单击</code>切换 C 提示的显示。</td></tr>
+<tr><td><code>RWY</code></td><td>进场或离场跑道</td><td><code>左键单击</code>打开跑道菜单</td></tr>
+<tr><td><code>EMG</code></td><td>EMG（编码 7700）或 RAD（编码 7600）</td><td><code>中键单击</code>确认。</td></tr>
+<tr><td><code>WARN</code></td><td>当前优先级最高的告警缩写<br>见<a href="#alerts">告警</a></td><td><code>中键单击</code>确认。</td></tr>
+<tr><td><code>CALLSIGN</code></td><td>呼号或 SSR 编码</td><td><code>左键单击</code>打开呼号菜单。<code>中键单击</code>切换扩展标牌显示。<code>右键单击</code>打开 SAR 窗口。</td></tr>
+<tr><td><code>+</code></td><td>CPDLC 状态指示<br>（<code>+</code>、<code>-</code> 或空白）</td><td><code>左键单击</code>打开 CPDLC 编辑窗口。<code>中键单击</code>切换 CPDLCMSG 显示。</td></tr>
+<tr><td><code>W</code></td><td>尾流类别</td><td></td></tr>
+<tr><td><code>*</code></td><td>FDR 中包含重要信息（STS/）</td><td><code>左键单击</code>打开飞行计划窗口。</td></tr>
+<tr><td><code>LVL</code></td><td>Mode C 高度或飞行员报告高度</td><td><code>左键单击</code>录入飞行员报告高度（仅限飞行计划航迹）。<code>右键单击</code>调整标牌位置。</td></tr>
+<tr><td><code>&gt;</code></td><td>垂直方向指示<br>（上升 <code>^</code>、下降 <code>v</code>、平飞 <code>&gt;</code>）</td><td></td></tr>
+<tr><td><code>CFL</code></td><td>许可飞行高度层，颜色可切换</td><td><code>左键单击</code>打开 CFL 窗口。<code>中键单击</code>切换 CFL 颜色。</td></tr>
+<tr><td><code>F</code></td><td>飞行规则缩写</td><td></td></tr>
+<tr><td><code>GS</code></td><td>取整后的 2 位地速</td><td></td></tr>
+<tr><td><code>b</code></td><td>ADS-B 无飞行计划指示</td><td></td></tr>
+<tr><td><code>WXL</code>/<code>WXR</code></td><td>绕飞天气许可（仅本地）</td><td><code>左键单击</code>打开绕飞天气菜单。</td></tr>
+<tr><td><code>CLL</code></td><td>许可高度块的下限</td><td><code>左键单击</code>打开 CFL 窗口。<code>中键单击</code>切换 CFL 颜色。</td></tr>
+<tr><td><code>ADES</code></td><td>目的地</td><td></td></tr>
+<tr><td><code>ATYPE</code></td><td>机型</td><td></td></tr>
+<tr><td><code>N</code></td><td>基于性能的导航（PBN）能力<br>（<code>A</code> RNP2 与 RNP10/4，<code>2</code> RNP2，<code>4</code> RNP4，<code>5</code> RNAV5，<code>T</code> RNP10，<code>Z</code> 无）</td><td></td></tr>
+<tr><td><code>NEXT</code></td><td>下一个航路点</td><td></td></tr>
+<tr><td><code>NEXT+1</code></td><td>再下一个航路点</td><td></td></tr>
+<tr><td><code>OPDATA</code></td><td>标牌运行数据（scratchpad）</td><td><code>左键单击</code>编辑标牌运行数据。<code>右键单击</code>切换 WX/BLOCK 标牌行的显示。</td></tr>
+</tbody>
+</table>
+<h3 id="alerts">告警</h3>
+<p>告警会在航迹标牌上触发声音和视觉警告。高优先级告警除了黄色文字外，还会显示红色实心背景。</p>
+<table><thead>
+<tr><th>告警</th><th>标牌缩写</th><th>优先级</th><th>默认判定条件</th></tr>
+</thead>
+<tbody>
+<tr><td>许可高度符合性监视（Cleared Level Adherence Monitoring）</td><td><strong>CLAM</strong></td><td>3</td><td>CFL 不为 <code>None</code>、<code>VSA</code> 或 <code>000</code>，并且：<br>保持高度时：<ul><li>Mode C 高度与 CFL 相差超过 <code>200FT</code></li></ul>改变高度时：<ul><li><code>15 分钟</code>内未开始改变，或</li><li>垂直速度方向与 CFL 相反</li></ul></td></tr>
+<tr><td>危险区侵入警告（Danger Area Infringement Warning）</td><td><strong>DAIW</strong></td><td>1</td><td>雷达轨迹将在 <code>60 秒</code>内进入危险空域范围</td></tr>
+<tr><td>预计飞越时间（Estimated Time Over）</td><td><strong>ETO</strong></td><td>4</td><td><strong>（尚未实现）</strong>飞行员报告的航路点预计飞越时间与系统计算时间相差超过 <code>180 秒</code></td></tr>
+<tr><td>漏报位置报告（Missed Position Report）</td><td><strong>MPR</strong></td><td>4</td><td>MPR 待命时，超过航路点 ETO <code>180 秒</code></td></tr>
+<tr><td>最低安全高度警告（Minimum Safe Altitude Warning）</td><td><strong>MSAW</strong></td><td>1</td><td>CFL 不为 <code>None</code>、<code>VSA</code> 或 <code>000</code>，且雷达轨迹将在 <code>60 秒</code>内距推算的障碍物高度不足 <code>600FT</code></td></tr>
+<tr><td>中期冲突告警（Medium Term Conflict Alert）</td><td><strong>MTCA</strong></td><td>3</td><td><strong>（尚未实现）</strong></td></tr>
+<tr><td>航路符合性监视（Route Adherence Monitoring）</td><td><strong>RAM</strong></td><td>3</td><td>雷达航迹同时位于以下范围之外：<ul><li>起飞和目的地机场 <code>20NM</code> 范围，以及</li><li>航路两侧各 <code>7NM</code>，以及</li><li>航路点 <code>14NM</code> 半径</li></ul></td></tr>
+<tr><td>搜寻与救援（Search and Rescue）</td><td><strong>SAR</strong></td><td>3</td><td>SAR 计时器已到期。未选择进场跑道时，SAR 计时器会自动设为 <code>ETA + 10 分钟</code></td></tr>
+<tr><td>短期冲突告警（Short Term Conflict Alert）</td><td><strong>STCA</strong></td><td>1</td><td>两条或以上雷达航迹的雷达轨迹将小于：<br>高度（以 CFL 为界）<ul><li><code>600FT</code>，或</li><li>适用非 RVSM 时为 <code>1600FT</code></li></ul>距离<ul><li>终端区（TMA）范围为 <code>2.1NM</code>，或</li><li>航路范围为 <code>4.8NM</code></li></ul>判定时间为：终端区范围未来 <code>60 秒</code>内、航路范围未来 <code>90 秒</code>内，且轨迹不在所定义的机场 STCA 抑制区内。</td></tr>
+</tbody>
+</table>

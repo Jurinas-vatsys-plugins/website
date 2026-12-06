@@ -11,28 +11,43 @@ export type Assets = {
   themeInit: string;
 };
 
+/** For a page outside pages[]: its own title and description, and a path back to the site root. */
+export type PageOptions = {
+  title: string;
+  description: string;
+  lang: string;
+  /** Prefix for links to the site root from the page's folder, e.g. "../". */
+  root: string;
+  /** Keeps the page out of search results. */
+  noindex?: boolean;
+};
+
 /** Wraps a page body in the shared head, header, phone menu and footer. */
-export const layout = (id: PageId, main: string, assets: Assets): string => {
-  const page = pages[id];
+export const layout = (id: PageId | PageOptions, main: string, assets: Assets): string => {
+  const page = typeof id === "string"
+    ? { title: copy[pages[id].titleKey], description: pages[id].description, lang: "en", root: "", noindex: false }
+    : id;
+  const { root } = page;
   return html`<!doctype html>
-<html lang="en">
+<html lang="${page.lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="${attr(page.description)}">
   <meta name="theme-color" content="#f5f5f7">
-  <title>${copy[page.titleKey]}</title>
+${page.noindex && `  <meta name="robots" content="noindex">
+`}  <title>${page.title}</title>
   <link rel="preconnect" href="https://api.jurina.org" crossorigin>
-  <link rel="icon" type="image/png" href="img/vatsys/vatsys-icon.png">
+  <link rel="icon" type="image/png" href="${root}img/vatsys/vatsys-icon.png">
   <script>${assets.themeInit}</script>
-  <link rel="stylesheet" href="${assets.url("css/style.css")}">
-  <script src="${assets.url("js/main.js")}" defer></script>
+  <link rel="stylesheet" href="${root}${assets.url("css/style.css")}">
+  <script src="${root}${assets.url("js/main.js")}" defer></script>
 </head>
 <body>
-${header()}
+${header(root)}
 
 ${main}
-${footer()}
+${footer(root)}
 </body>
 </html>
 `;

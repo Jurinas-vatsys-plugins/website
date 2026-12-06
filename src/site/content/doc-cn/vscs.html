@@ -1,0 +1,30 @@
+<h3 id="introduction">简介</h3>
+<p>语音交换与控制系统（Voice Switching and Control System，VSCS）是控制所有地空与地地通信的模块。它提供一系列易于点选的按钮，用于选择频率、内话线路以及进行音频设备的常规设置。界面在设计上可以用触摸屏操作。</p>
+<img src="img/VSCS0.png" alt="VSCS 显示：未选择管制席位">
+<h3 id="setup">Setup（设置）</h3>
+<p>Setup 按钮显示通信设置相关功能。你可以设置输入和输出<strong>设备</strong>（Devices），把所有频率或系统声音转到<strong>扬声器</strong>（Speakers），<strong>添加</strong>（Add）和<strong>移除频率</strong>（Remove Freq），或<strong>监听你的 ATIS</strong>（Monitor ATIS，语音 ATIS）。</p>
+<img src="img/VSCSSetup1.png" alt="VSCS 显示：设置">
+<h3 id="coord">Coord（协调）</h3>
+<p>Coord 按钮用于与当前在线的可用扇区进行地地通信。</p>
+<p><strong>黄色：</strong>黄色按钮开启<em>热线</em>（Hotline）。按下按钮后会播放提示音，你与所选管制员之间的通话<u>立即</u>接通。双方的麦克风会立刻开启，无需再按任何按钮就可以直接说话。在 VATSIM 环境中这种方式也可能被称为“override”（强插），不过其他管制客户端并没有正确模拟这种热麦克风功能。</p>
+<p><strong>请注意：上述热线功能意味着一名用户可以在对方未接听“来电”的情况下，立即与其建立语音连接。开启热线或冷线时都会播放提示音。</strong></p>
+<p><strong>蓝色：</strong>蓝色按钮开启<em>冷线</em>（Coldline）。按下按钮后，对方管制员会收到来电提示音，对方<u>必须接听</u>后才能开始通话。这种方式可以类比为其他管制客户端中的内话（Intercom），或者更简单地说，就像普通电话，需要对方接听。</p>
+<p><strong>紫色闪烁：</strong>有冷线来电。单击按钮即可接听。</p>
+<p><strong>紫色常亮：</strong>热线或冷线正在通话中。单击按钮可关闭线路（挂断）。</p>
+<img src="img/VSCSCoord1.png" alt="VSCS 显示：协调">
+<h3 id="text">Text（文本）</h3>
+<p>顾名思义，此按钮会打开文本窗口，让你通过当前频率进行地空文字通信。该界面功能比较有限（例如它不会自动选中正在与你通话的航空器），建议尽可能使用 CPDLC 功能。</p>
+<h3 id="air-ground-frequencies">地空频率</h3>
+<p>根据所选席位，会提供一个或多个默认频率。第一个始终是你本扇区的频率。要启用该频率并设为主频率，选择“Transmit”和“Primary”按钮。可以把其他频率（用于合并扇区）的状态设为 Transmit 来添加。保持“Group”按钮按下，即可将这些频率<em>交叉耦合</em>（cross-couple）。</p>
+<img src="img/VSCSAirToGround1.png" alt="VSCS 显示：地空频率">
+<p><strong>Idle：</strong>将频率设为“未启用”，你不在该频率上发射或接收。</p>
+<p><strong>Receive：</strong>将频率设为仅接收。</p>
+<p><strong>Transmit：</strong>将频率设为发射并接收。</p>
+<p><strong>Primary：</strong>将该频率设为你的主频率（即显示给飞行员的频率）。</p>
+<p><strong>Group：</strong>把已启用的频率编为一组，使你可以同时在所有已启用频率上发射和接收。</p>
+<p><strong>Remove：</strong>从 VSCS 中移除该频率。</p>
+<p><strong>白色：</strong>该频率已启用并为主频率。</p>
+<p><strong>绿色：</strong>该频率已启用，可发射和接收。</p>
+<p><strong>粉色：</strong>该频率已启用，仅接收。</p>
+<p><strong>白色：</strong>该频率当前正在接收无线电通话。</p>
+<p>发射时，所有正在发射的频率都会显示“<strong>PTT</strong>”。</p>

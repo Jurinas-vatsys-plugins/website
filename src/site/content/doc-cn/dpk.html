@@ -1,0 +1,592 @@
+<h3 id="overview">概述</h3>
+<p>要正常使用 vatSys，需要制作一份 Profile 数据集并分发给用户。</p>
+<p>每份 Profile 数据集应包含一个或多个飞行情报区（FIR）或空中交通系统所需的数据。</p>
+<p>默认的 vatSys Profile（Eurocat Australia）可在<a href="https://github.com/vatSys/australia-dataset" target="_blank" rel="noopener noreferrer">此处查看</a>。</p>
+<h4 id="data-definition-hierarchy">数据定义的查找顺序</h4>
+<p>vatSys XML 文件中引用的所有 WAYPOINT（航路点）、NAVAID（导航台）、AIRPORT（机场）、SID 和 STAR 名称，按以下顺序查找其定义：</p>
+<ol><li>Airspace.xml</li>
+<li>Navigraph 数据</li>
+</ol>
+<h4 id="lat-long-format">经纬度格式</h4>
+<p>vatSys 接受任何有效的 <a href="https://en.wikipedia.org/wiki/ISO_6709" target="_blank" rel="noopener noreferrer">ISO 6709 格式</a>坐标。</p>
+<pre><code>以度表示的纬度和经度：
+    ±DD.DDDD±DDD.DDDD         （如 +12.345-098.765）
+以度、分表示的纬度和经度：
+    ±DDMM.MMMM±DDDMM.MMMM     （如 +1234.56-09854.321）
+以度、分、秒表示的纬度和经度：
+    ±DDMMSS.SSSS±DDDMMSS.SSSS （如 +123456.7-0985432.1）
+纬度、经度（以度表示）和高度：
+    ±DD.DDDD±DDD.DDDD±AAA.AAA         （如 +12.345-098.765+15.9）
+纬度、经度（以度、分表示）和高度：
+    ±DDMM.MMMM±DDDMM.MMMM±AAA.AAA     （如 +1234.56-09854.321+15.9）
+纬度、经度（以度、分、秒表示）和高度：
+    ±DDMMSS.SSSS±DDDMMSS.SSSS±AAA.AAA （如 +123456.7-0985432.1+15.9）
+</code></pre>
+<h4 id="chaining-points-together">串联多个点</h4>
+<p>把每个点写在单独一行，并在后面加上 <code>/</code> 字符，即可把多个点串联起来。</p>
+<pre><code>ELBIS/
+IKUMA/
+IDOTO/
+GUNAM/
+NIKOM/
+CIN/
+POKOS/
+VALRA/
++12.345-098.765/
++15.345-123.765
+</code></pre>
+<h3 id="coloursxml">Colours.XML</h3>
+<p>Colours.xml 定义了整个程序中使用的颜色。默认 ID 如下所列。还可以定义额外的自定义颜色，供单个地图引用。</p>
+<h4 id="colour-ids">颜色 ID</h4>
+<table><thead>
+<tr><th>颜色 ID</th><th>用途</th></tr>
+</thead>
+<tbody>
+<tr><td>Default</td><td>仅供插件特殊使用</td></tr>
+<tr><td>State</td><td>仅供插件特殊使用</td></tr>
+<tr><td>Custom</td><td>可多次定义，用于<a href="#custom-colours">自定义颜色的地图</a></td></tr>
+<tr><td><strong>窗口与控件背景</strong></td><td></td></tr>
+<tr><td>ASDBackground</td><td>空中态势显示背景</td></tr>
+<tr><td>GroundBackground</td><td>地面态势显示背景</td></tr>
+<tr><td>HighlightedText</td><td>选中的文字</td></tr>
+<tr><td>WindowBackground</td><td>通用窗口背景</td></tr>
+<tr><td>WindowWarning</td><td>菜单、按钮和窗口背景中使用的警告色</td></tr>
+<tr><td>WindowEmergency</td><td>菜单、按钮和窗口背景中使用的紧急色</td></tr>
+<tr><td>WindowButtonSelected</td><td>选中（切换开启）的菜单、按钮和滚动条背景</td></tr>
+<tr><td>WindowButtonDepressed</td><td>按下（按钮）或悬停（菜单项）时的背景</td></tr>
+<tr><td>InteractiveText</td><td>可交互项的字体颜色</td></tr>
+<tr><td>NonInteractiveText</td><td>不可交互项的字体颜色</td></tr>
+<tr><td>GenericText</td><td>通用字体颜色</td></tr>
+<tr><td>StripBackground</td><td>进程单背景</td></tr>
+<tr><td>StripText</td><td>进程单字体颜色</td></tr>
+<tr><td>ListSeparator</td><td>列表分隔条</td></tr>
+<tr><td>ListSeparatorSelected</td><td>选中时的列表分隔条</td></tr>
+<tr><td>CPDLCMessageBackground</td><td>通用 CPDLC 消息背景</td></tr>
+<tr><td>CPDLCDownlink</td><td>下行消息及标牌项</td></tr>
+<tr><td>CPDLCUplink</td><td>上行消息及标牌项</td></tr>
+<tr><td>CPDLCFreetext</td><td>自由文本消息</td></tr>
+<tr><td>CPDLCSendButton</td><td>CPDLC 编辑窗口的发送按钮</td></tr>
+<tr><td>PopupASDWindowBorderFocused</td><td>获得焦点的弹出空中/地面窗口的边框颜色</td></tr>
+<tr><td><strong>地图</strong></td><td></td></tr>
+<tr><td>PrimaryMap</td><td><code>System</code> 地图及默认</td></tr>
+<tr><td>SecondaryMap</td><td><code>System2</code> 地图</td></tr>
+<tr><td>PRDArea</td><td><code>REST_NTZ_DAIW</code>、<code>TDA</code> 和 <code>Supervisor</code> 地图</td></tr>
+<tr><td>UserMap</td><td><code>Local_Private</code> 和 <code>Global_Private</code> 地图（目前未使用）</td></tr>
+<tr><td>Infill</td><td><code>Filled</code> 地图</td></tr>
+<tr><td>GroundRunway</td><td>仅用于地面态势显示</td></tr>
+<tr><td>GroundTaxiway</td><td>仅用于地面态势显示</td></tr>
+<tr><td>GroundApron</td><td>仅用于地面态势显示</td></tr>
+<tr><td>GroundBuilding</td><td>仅用于地面态势显示</td></tr>
+<tr><td>GroundOther</td><td>仅用于地面态势显示</td></tr>
+<tr><td><strong>航迹、标牌、进程单</strong></td><td></td></tr>
+<tr><td>Preactive</td><td></td></tr>
+<tr><td>Jurisdiction</td><td></td></tr>
+<tr><td>GhostJurisdiction</td><td></td></tr>
+<tr><td>PostJurisdiction</td><td></td></tr>
+<tr><td>JurisdictionIQL</td><td>快速查看状态</td></tr>
+<tr><td>Handover</td><td></td></tr>
+<tr><td>Announced</td><td></td></tr>
+<tr><td>NonJurisdictionIQL</td><td>快速查看状态</td></tr>
+<tr><td>NonJurisdiction</td><td></td></tr>
+<tr><td>NonJurisdictionLabel</td><td></td></tr>
+<tr><td>CFLHighlight</td><td></td></tr>
+<tr><td>IdentFlash</td><td>SPI（特殊位置识别）</td></tr>
+<tr><td>Route</td><td></td></tr>
+<tr><td>PostJurisdictionFlash</td><td></td></tr>
+<tr><td>GroundUnknown</td><td></td></tr>
+<tr><td>GroundArrival</td><td></td></tr>
+<tr><td>GroundDeparture</td><td></td></tr>
+<tr><td>GroundLocal</td><td></td></tr>
+<tr><td>Warning</td><td></td></tr>
+<tr><td>Emergency</td><td></td></tr>
+<tr><td><strong>工具</strong></td><td></td></tr>
+<tr><td>StaticTools</td><td></td></tr>
+<tr><td>DynamicTools</td><td></td></tr>
+<tr><td><strong>进场管理（Arrival Manager）</strong></td><td></td></tr>
+<tr><td>Frozen</td><td><em>保留，供将来使用</em></td></tr>
+<tr><td>SuperStable</td><td><em>保留，供将来使用</em></td></tr>
+<tr><td>Stable</td><td><em>保留，供将来使用</em></td></tr>
+<tr><td>Unstable</td><td><em>保留，供将来使用</em></td></tr>
+<tr><td>DelayMinor</td><td><em>保留，供将来使用</em></td></tr>
+<tr><td>DelayMajor</td><td><em>保留，供将来使用</em></td></tr>
+<tr><td><strong>VSCS</strong></td><td></td></tr>
+<tr><td>VSCSHotline</td><td></td></tr>
+<tr><td>VSCSOpenHotline</td><td></td></tr>
+<tr><td>VSCSColdline</td><td></td></tr>
+<tr><td>VSCSOpenColdline</td><td></td></tr>
+<tr><td>VSCSActiveFrequency</td><td></td></tr>
+<tr><td>VSCSReceivingFrequency</td><td></td></tr>
+<tr><td>VSCSButtonSelected</td><td></td></tr>
+<tr><td>VSCSButtonDepressed</td><td></td></tr>
+<tr><td>VSCSBackground</td><td>VSCS 窗口背景</td></tr>
+<tr><td>VSCSFrequencyWarning</td><td>处于错误状态的频率</td></tr>
+</tbody>
+</table>
+<h4 id="colour-defintion">颜色定义</h4>
+<pre><code>&lt;Colour id="DynamicTools"&gt;
+    &lt;Use&gt;Dynamic Tool In Use&lt;/Use&gt;
+    &lt;Name&gt;OffWhite&lt;/Name&gt;
+    &lt;R&gt;255&lt;/R&gt;
+    &lt;G&gt;230&lt;/G&gt;
+    &lt;B&gt;230&lt;/B&gt;
+&lt;/Colour&gt;
+</code></pre>
+<p>为已定义的颜色设置 RGB 值。<code>Use</code> 元素是可选的，仅作参考说明。</p>
+<h4 id="custom-colours">自定义颜色</h4>
+<p>使用 <code>id="Custom"</code> 并指定一个唯一的 <code>&lt;Name&gt;</code>，即可定义自定义颜色。</p>
+<pre><code>&lt;Colour id="Custom"&gt;
+    &lt;Use&gt;Special colour for my very special map&lt;/Use&gt;
+    &lt;Name&gt;SpecialPlum&lt;/Name&gt;
+    &lt;R&gt;194&lt;/R&gt;
+    &lt;G&gt;147&lt;/G&gt;
+    &lt;B&gt;141&lt;/B&gt;
+&lt;/Colour&gt;
+</code></pre>
+<p>之后地图就可以<a href="#custom-colour-name">引用自定义颜色</a>来改变其显示颜色。</p>
+<h3 id="airspacexml">Airspace.XML</h3>
+<h4 id="systemrunways">SystemRunways</h4>
+<p>这一部分把管制员在航空器进程单或标牌中可选择的跑道，“映射”到数据中为某条跑道（即 <code>DataRunway</code>）定义的 SID 或 STAR。</p>
+<p>对于澳大利亚的每个管制机场……我们都需要添加 <code>airport-&gt;runways-&gt;sidstars</code>。</p>
+<pre><code>&lt;SystemRunways&gt;
+    &lt;Airport Name="YBCG"&gt;
+        &lt;Runway Name="14" DataRunway="14"&gt;
+            &lt;SID Name="APAGI\d" Type="Jet"/&gt;
+            &lt;SID Name="CUDGN\d" /&gt;
+            &lt;SID Name="CG\d" Default="True" /&gt;
+            &lt;STAR Name="[A-Z]{4}\dA" ApproachName="ILSZ"/&gt;
+            &lt;STAR Name="[A-Z]{4}\dY" ApproachName="RNVY"/&gt;
+        &lt;/Runway&gt;
+        &lt;Runway Name="32" DataRunway="32"&gt;
+            &lt;SID Name="APAGI\d" Type="Jet"/&gt;
+            &lt;SID Name="BURLI\d" /&gt;
+            &lt;SID Name="CG\d" Default="True" /&gt;
+            &lt;STAR Name="[A-Z]{4}\dA" ApproachName="RNVZ"/&gt;
+            &lt;STAR Name="[A-Z]{4}\dY" ApproachName="RNVY"/&gt;
+        &lt;/Runway&gt;
+        &lt;Runway Name="14V" DataRunway="14"&gt;
+            &lt;STAR Name="[A-Z]{4}\dV" /&gt;
+        &lt;/Runway&gt;
+        &lt;Runway Name="32V" DataRunway="32"&gt;
+            &lt;STAR Name="[A-Z]{4}\dV" /&gt;
+        &lt;/Runway&gt;
+    &lt;/Airport&gt;
+&lt;/SystemRunways&gt;
+</code></pre>
+<p><strong>这些是什么意思？</strong></p>
+<ul><li><code>SID</code> 和 <code>STAR</code> 元素的 <code>Name</code> 属性接受正则表达式（Regex）匹配模式；</li>
+<li>例如，<code>\d</code> 表示任意数字，所以当 APAGI4 变为 APAGI5 时，代码无需修改。</li>
+<li>例如，<code>[A-Z]{4}\dA</code> 表示前 4 个字符是 A–Z 之间的任意字母，接着是任意数字，然后（此例中）是 Alpha 程序。这样 BLAK3A 进场程序变为 BLAK4A 时，代码也无需修改。</li>
+<li>通过 <code>[A-Z]{4}\dA</code> 与 <code>ApproachName="ILSZ"</code>，我们把所有 Alpha STAR 都分配给 ILSZ 进近；通过 <code>[A-Z]{4}\dY</code>，把所有 Yankee STAR 分配给 <code>ApproachName="RNVY"</code>，即 RNAV Yankee 进近。</li>
+<li>我们把默认 SID 设为该机场的雷达离场程序，并把所有目视 STAR 放在一条名为 <code>[跑道号]V</code>（如 14V）的单独跑道下。具体做法是用 <code>[A-Z]{4}\dV</code> 匹配所有以任意数字加 V（Victor，即目视）结尾的 STAR。</li>
+<li>SID 是逐个写出的，因为有些仅限喷气机，有些不是。</li>
+<li><strong>跑道 ID 不能超过 3 个字符</strong>，所以对于平行跑道，目视进近无法作为单独的跑道条目。悉尼和布里斯班适用（#即将支持）。</li>
+</ul>
+<h4 id="sidstars">SIDSTARs</h4>
+<p>这一部分定义 SID、STAR、进近程序及其过渡（Transition）的航路。</p>
+<p>如果不想依赖 Navigraph 定义的数据，就应当为管制机场定义 SID 和 STAR。</p>
+<pre><code>&lt;SIDSTARs&gt;
+    &lt;SID Name="TESTA1" Airport="AAAA" Runways="18,36"&gt;
+        &lt;Route Runway="36"&gt;ROUTE POINT&lt;/Route&gt;
+        &lt;Route Runway="18"&gt;ANTHR RALTO&lt;/Route&gt;
+        &lt;Route&gt;TESTA&lt;/Route&gt;
+        &lt;Transition Name="ABCDE"&gt;FINSH ABCDE&lt;/Transition&gt;
+    &lt;/SID&gt;
+    &lt;STAR Name="TESTA1" Airport="AAAA" Runways="18,36"&gt;
+        &lt;Transition Name="ABCDE"&gt;ABCDE FINSH&lt;/Transition&gt;
+        &lt;Route&gt;TESTA&lt;/Route&gt;
+        &lt;Route Runway="36"&gt;POINT ROUTE&lt;/Route&gt;
+        &lt;Route Runway="18"&gt;RALTO ANTHR&lt;/Route&gt;
+    &lt;/STAR&gt;
+    &lt;Approach Name="RNVZ" Airport="AAAA" Runway="18"&gt;
+        &lt;Transition Name="ABCDE"&gt;ANTHR&lt;/Transition&gt;
+        &lt;Route&gt;FAFFF AA18T&lt;/Route&gt;
+    &lt;/Approach&gt;
+&lt;/SIDSTARs&gt;
+</code></pre>
+<p><strong>这些是什么意思？</strong><br>
+SID 和 STAR 由 <code>Route</code> 元素组成，可以与跑道相关，也可以与跑道无关。对于 <code>SID</code>，与跑道无关的航路总是接在与跑道相关的航路之后；对于 <code>STAR</code>，则正好相反。只要过渡的终点与飞行计划航路上的某个点重合，就会应用该过渡。</p>
+<p>进近程序把 STAR 与跑道连接起来。当过渡与 STAR 终点重合时会应用该过渡。进近程序只有在 <code>SystemRunways</code> 中定义后才会使用，且不能手动选择。</p>
+<h4 id="airways">Airways（航路）</h4>
+<p>如果不想依赖 Navigraph 定义的数据，可以自行定义航路。航路总被视为双向有效。</p>
+<pre><code>&lt;Airways&gt;
+    &lt;Airway Name="A216"&gt;
+        APUKA/
+        MEMIG/
+        LOCKA/
+        CS
+    &lt;/Airway&gt;
+&lt;/Airways&gt;
+</code></pre>
+<h4 id="intersections">Intersections（交叉点）</h4>
+<p>如果不想依赖 Navigraph 定义的数据，可以自行定义交叉点（定位点和导航台）。</p>
+<pre><code>&lt;Intersections&gt;
+    &lt;Point Name="ABARB" Type="Fix"&gt;-325106.400+1545604.900&lt;/Point&gt;
+    &lt;Point Name="WP" Type="Navaid" NavaidType="VOR" Frequency="112.800"&gt;-124024.800+1415520.900&lt;/Point&gt;
+&lt;/Intersections&gt;
+</code></pre>
+<p>一般允许重名。解析时，vatSys 会尽量选择最近的相关交叉点。</p>
+<p><strong>交叉点类型</strong></p>
+<pre><code>Types
+{
+    Fix,
+    Navaid,
+    Airport,
+    Unknown
+}
+</code></pre>
+<p><strong>导航台类型</strong></p>
+<pre><code>NavaidTypes
+{
+    None,
+    VOR,
+    NDB,
+    TAC
+}
+</code></pre>
+<h5 id="airports">Airports（机场）</h5>
+<p>如果不想依赖 Navigraph 定义的数据，可以自行定义机场。</p>
+<pre><code>&lt;Airport ICAO="YABA" Position="-345636.000+1174832.000" Elevation="233"&gt;
+        &lt;Runway Name="14" Position="-345639.000+1174835.000"&gt;
+        &lt;Runway Name="32" Position="-345642.000+1174838.000"&gt;
+&lt;/Airport&gt;
+</code></pre>
+<h3 id="maps">Maps（地图）</h3>
+<p>地图是空中态势显示用来向客户端用户展示背景信息的内容。</p>
+<p>每个 XML 文件必须包含一个 <code>&lt;Maps&gt;</code> 元素，其中可以定义多个 <code>&lt;Map&gt;</code> 元素。在 vatSys 中，每个 <code>&lt;Map&gt;</code> 都可以单独选择。</p>
+<p><code>vatSys Files\Maps\</code> 目录下的文件夹结构会在 vatSys 的 Maps 菜单中保留。</p>
+<h4 id="map-element">Map 元素</h4>
+<p>Map 元素具有以下属性和子元素。</p>
+<h5 id="type">Type</h5>
+<p>每个 <code>Map</code> 元素可以有一个 <code>Type</code> 属性，取值如下：</p>
+<pre><code>        {
+            System,
+            System2,
+            Flex,
+            Filled,
+            Local_Private,
+            Global_Private,
+            Supervisor,
+            TDA,
+            REST_NTZ_DAIW,
+            Ground_RWY,
+            Ground_TWY,
+            Ground_APR,
+            Ground_BLD,
+            Ground_BAK
+        }
+</code></pre>
+<p>类型主要影响 vatSys 绘制该地图所用的颜色。颜色在 Colours.xml 中定义。</p>
+<h5 id="name">Name</h5>
+<p>地图的标题（显示给用户）。</p>
+<h5 id="priority">Priority</h5>
+<p>一个整数，指定地图在 z 轴上的叠放层级，0 表示绘制在所有其他内容之上。</p>
+<p><code>PRIORITY_HIGHEST = 0</code></p>
+<h5 id="center">Center</h5>
+<p>地图的大致中心点，用于在存在多个同名航路点时消除歧义。</p>
+<h5 id="custom-colour-name">Custom Colour Name</h5>
+<p>可选属性 <code>CustomColourName="SpecialPlum"</code> 可以让地图以 <a href="#custom-colours">Colours.xml</a> 中定义的颜色显示。</p>
+<h4 id="line-element">Line 元素</h4>
+<p>每个 <code>&lt;Line&gt;</code> 元素会在其所有子 <code>&lt;Point&gt;</code> 之间画线。线条可以把 <code>Pattern</code> 属性设为以下之一：</p>
+<pre><code>{
+    Solid,
+    Broken,
+    Hash,
+    Dashed,
+    Dotted,
+    None
+}
+</code></pre>
+<p>线条可以把 <code>Width</code> 属性设为任意浮点数，以改变所绘线条的描边宽度（单位为像素）：</p>
+<pre><code>&lt;Line .. Width="1.67"&gt;
+    ...
+&lt;/Line&gt;
+</code></pre>
+<p>默认描边宽度为 <code>1.0</code>。</p>
+<p>航路线可以在 <code>&lt;Point&gt;</code> 中使用一种特殊语法编写：</p>
+<p><code>&lt;Point&gt;STARTFIX.AIRWAYNAME.ENDFIX&lt;/Point&gt;</code></p>
+<p>例如 <code>&lt;Point&gt;VALRA.A339.ELBIS&lt;/Point&gt;</code></p>
+<h4 id="infill-element">Infill 元素</h4>
+<p>每个 <code>&lt;Infill&gt;</code> 元素会填充由其子 <code>&lt;Point&gt;</code> 围成的多边形。</p>
+<p>Infill 可以指定 <code>Type</code> 属性（默认为 Normal）：</p>
+<pre><code>{
+    Normal,
+    Background,
+}
+</code></pre>
+<p>Background 类型的填充使用 ASD 背景色（可用于简化多边形定义）。</p>
+<p>Infill 可以指定 <code>Pattern</code> 属性（默认为 Solid）：</p>
+<pre><code>{
+    Solid,
+    Broken,
+    Hash,
+    Dashed,
+    Dotted
+}
+</code></pre>
+<h4 id="symbol-element">Symbol 元素</h4>
+<p>每个 <code>&lt;Symbol&gt;</code> 元素都必须有 <code>Type</code> 属性，取值为以下类型之一：</p>
+<pre><code>{
+    SolidTriangle,
+    HollowTriangle,
+    HollowTriangleWithBorder,
+    SolidTriangleWithBorder,
+    SolidSquare,
+    SolidStar,
+    HollowStar,
+    MalteseCross,
+    HollowSquare,
+    Circle,
+    DashedCircle,
+    DotFillCircle,
+    Hexagon,
+    Reticle
+}
+</code></pre>
+<img src="img/map_symbols.png" alt="地图符号">
+<p>每个 <code>&lt;Symbol&gt;</code> 可以有多个 <code>&lt;Point&gt;</code> 子元素。每个 Point 的内部文本（InnerText）是已在别处定义的航路点/导航台/机场名称，或者是标准格式的经纬度，表示符号的放置位置。</p>
+<h4 id="label-element">Label 元素</h4>
+<p>地图中的每个 <code>&lt;Label&gt;</code> 元素可以有 <code>HasLeader="bool"</code>、<code>LabelOrientation="enum"</code>、<code>Alignment="enum"</code> 和 <code>VerticalAlignment="enum"</code> 属性，用于指定是否从点位置向文字标注画一条引线、引线朝向哪个罗盘方向，以及文字的对齐方式。</p>
+<pre><code>LabelOrientation
+{
+    N,
+    NE,
+    E,
+    SE,
+    S,
+    SW,
+    W,
+    NW
+}
+</code></pre>
+<p>偏西的 <code>LabelOrientation</code> 方向默认右对齐，其他方向默认文字对齐为<strong>左对齐</strong>。</p>
+<pre><code>Alignment
+{
+    Left,
+    Center,
+    Right
+}
+</code></pre>
+<p>偏南的 <code>LabelOrientation</code> 方向默认顶部对齐，其他方向默认文字垂直对齐为<strong>底部对齐</strong>。</p>
+<pre><code>VerticalAlignment
+{
+    Top,
+    Middle,
+    Bottom
+}
+</code></pre>
+<p>每个 <code>&lt;Label&gt;</code> 可以有多个 <code>&lt;Point&gt;</code> 子元素。每个 Point 可以有 <code>Name="string"</code> 属性（作为标注文字显示），其内部文本是已在别处定义的航路点/导航台/机场名称，或者是标准格式的经纬度，表示标注的放置位置。如果省略 Name，则根据内部文本生成名称。</p>
+<h3 id="miscxml">Misc.XML</h3>
+<p>包含飞行数据处理器（FDP）和人机界面（HMI）的各种杂项设置。</p>
+<h4 id="rvsmband">RVSMBand</h4>
+<p><code>&lt;RVSMBand Lower="28000" Upper="41000" /&gt;</code></p>
+<ul><li><code>Lower</code>：RVSM 空域的下限飞行高度，单位为英尺</li>
+<li><code>Upper</code>：RVSM 空域的上限飞行高度，单位为英尺</li>
+</ul>
+<p>用于触发 <code>LABEL_ITEM_FRULES</code> 航迹标牌项的显示。</p>
+<h4 id="transition">Transition</h4>
+<p><code>&lt;Transition Altitude="10000" /&gt;</code></p>
+<p><code>Altitude</code>：在此高度以下，显示经气压修正的高度，而不是飞行高度层。</p>
+<h4 id="rvsmstatus">RVSMStatus</h4>
+<p><code>&lt;RVSMStatus FAAEquipment="L, W, Z" ICAOEquipment="W" /&gt;</code></p>
+<ul><li><code>FAAEquipment</code>：以逗号分隔的设备代码，飞行计划为 VATSIM-FAA 格式时，表示具备 RVSM 批准</li>
+<li><code>ICAOEquipment</code>：以逗号分隔的设备代码，飞行计划为 VATSIM-ICAO 格式时，表示具备 RVSM 批准</li>
+</ul>
+<p>满足以上任一条件时，RVSM 状态标志设为 true。</p>
+<h4 id="adsbstatus">ADSBStatus</h4>
+<p><code>&lt;ADSBStatus FAAEquipment="I, L, G, Z" ICAOEquipment="L, E, B1, B2" Remark="ADSB" /&gt;</code></p>
+<ul><li><code>FAAEquipment</code>：以逗号分隔的设备代码，飞行计划为 VATSIM-FAA 格式时，表示装备了 ADS-B</li>
+<li><code>ICAOEquipment</code>：以逗号分隔的设备代码，飞行计划为 VATSIM-ICAO 格式时，表示装备了 ADS-B</li>
+<li><code>Remark</code>：飞行计划备注中以 <code>RMK/string</code> 格式出现的字符串</li>
+</ul>
+<p>满足以上任一条件时，ADS-B 状态标志设为 true。</p>
+<h4 id="latcvalues">LATCValues</h4>
+<p><code>&lt;LATCValues&gt;15, 22, 29, 38, 45, 61, 72, 89, 115, 165&lt;/LATCValues&gt;</code></p>
+<p>使用冲突区域工具时可选择的距离值（海里）。这些值应当是程序管制空域中有意义的间隔值，例如 7NM CEP + 14NM CEP + 1NM 间隔 = 22NM。</p>
+<h4 id="filtergroundtracks">FilterGroundTracks</h4>
+<p><code>&lt;FilterGroundTracks&gt;YMML,YSSY,YPAD,YPPH,YBBN,YSCB,YPDN,YBCG,YBCS&lt;/FilterGroundTracks&gt;</code></p>
+<p>以逗号分隔的机场 ICAO 代码。航空器在这些机场附近的地面上时，ASD 中的雷达航迹标牌会被过滤。</p>
+<h4 id="pdcairports">PDCAirports</h4>
+<p><code>&lt;PDCAirports&gt;YMML,YSSY,YPAD,YPPH,YBBN,YSCB,YPDN,YBCG,YBCS&lt;/PDCAirports&gt;</code></p>
+<p>以逗号分隔的机场 ICAO 代码。起飞机场为其中之一时，进程单上提供 PDC 选项。</p>
+<h4 id="brl">BRL</h4>
+<p><code>&lt;BRL LabelType="Extended" /&gt;</code></p>
+<p><code>LabelType</code>：Normal（默认），或 Extended（显示反方位及距离单位）</p>
+<p>设置方位距离线工具的标签类型。</p>
+<h4 id="assr">ASSR</h4>
+<p><code>&lt;ASSR AutoAssign="False" ShowNonDiscreteErrors="False" /&gt;</code></p>
+<ul><li><code>AutoAssign</code>：布尔值，默认为 True。为 False 时不会自动分配 SSR 编码。</li>
+<li><code>ShowNonDiscreteErrors</code>：布尔值，默认为 True。为 False 时，不显示 SSR 编码不一致和无效分配的错误消息。</li>
+<li><code>ShowMismatchErrors</code>：布尔值，默认为 True。为 False 时，不显示所有 SSR 编码不一致错误。</li>
+</ul>
+<h3 id="stripsxml">Strips.XML</h3>
+<p>此文件包含用于绘制飞行进程单的进程单布局定义。每个席位都可以指定一个在此文件中定义的进程单布局，否则使用默认布局。</p>
+<p>此文件是可选的：如果缺少该文件，会加载默认布局。<a href="https://virtualairtrafficsystem.com/xml/Strips.xml" target="_blank" rel="noopener noreferrer">查看示例文件</a>。</p>
+<h4 id="striplayouts">StripLayouts</h4>
+<p>包含若干 <code>StripLayout</code> 定义，每个定义都是 vatSys 将要绘制的一种进程单项布局。</p>
+<h5 id="striplayout">StripLayout</h5>
+<p>StripLayout 包含布局区块（section），区块包含布局行（line），行再包含进程单项（strip item）。区块按水平或垂直方向“排列”（flow）。每个区块的宽度根据 vatSys 等宽字体的字符宽度以及一行进程单项的最小长度来计算。</p>
+<p>StripLayout 具有 <code>Name="string"</code> 和 <code>ArrowType="enum"</code> 属性。</p>
+<ul><li><code>Name</code> 是布局名称，供席位定义引用；也可以是特殊名称 <code>"Default"</code>。应始终定义一个默认布局，在没有适用的特定布局时通用。</li>
+<li><code>ArrowType</code> 是指示区（designator area）项（如有）的方向。None 会绘制成菱形。Direction 会根据 FDR 的飞行方向自动选择箭头。</li>
+</ul>
+<pre><code>ArrowType
+{
+    None,
+    Up,
+    Down,
+    Left,
+    Right,
+    Direction
+}
+</code></pre>
+<h5 id="striplayoutsection">StripLayoutSection</h5>
+<p>StripLayoutSection 定义进程单的一部分。它可以在子元素 <code>StripLayoutSubsections</code> 中包含子 <code>StripLayoutSection</code>，也可以在子元素 <code>StripLayoutLines</code> 中包含由实际进程单项组成的行。通过嵌套多个子 StripLayoutSection，可以构建复杂的进程单布局。</p>
+<p>StripLayoutSection 具有以下属性：<code>FlowDirection="enum"</code>、<code>Border="flags"</code> 和 <code>DisplayState="enum"</code>。</p>
+<ul><li><code>FlowDirection</code> 是子区块的排列方向，取值如下：</li>
+</ul>
+<pre><code>FlowDirection
+{
+    Horizontal,
+    Vertical
+}
+</code></pre>
+<h6 id="horizontal-flow">水平排列</h6>
+<img src="img/striplayouthoriz.png" alt="水平排列示意">
+<h6 id="vertical-flow">垂直排列</h6>
+<img src="img/striplayoutvert.png" alt="垂直排列示意">
+<ul><li><code>Border</code> 是该区块周围要绘制的边框。可以用 <code>|</code> 字符组合一个或多个标志，例如 <code>Border="Left | Bottom"</code></li>
+</ul>
+<pre><code>Border
+{
+    None = 0,
+    Left = 1,
+    Right = 2,
+    Top = 4,
+    Bottom = 8,
+    Vertical = Left | Right,
+    Horizontal = Top | Bottom,
+    All = Vertical | Horizontal
+}
+</code></pre>
+<ul><li><code>DisplayState</code>（可选）表示该区块是否仅在进程单展开时绘制。Normal 区块始终绘制。</li>
+</ul>
+<pre><code>DisplayState
+{
+    Normal,
+    Extended
+}
+</code></pre>
+<h5 id="striplayoutline">StripLayoutLine</h5>
+<p>StripLayoutLine 包含组成进程单一行的 StripItem。它只有一个属性 <code>LineSpan="int"</code>，为可选属性，用于指定这些项跨越的文字行数。例如，默认进程单中的指示箭头跨越两行。</p>
+<p>StripLayoutLine 有一个子元素 <code>StripItems</code>，其中可包含一个或多个 <code>StripItem</code> 元素。</p>
+<h5 id="stripitem">StripItem</h5>
+<p>StripItem 是用户实际看到并与之交互的文字项。它具有以下属性：</p>
+<ul><li><code>Type="enum/string"</code>：取 <code>StripItemType</code> 枚举中的默认项类型，或者是供 CustomStripItem 插件使用的唯一字符串名称。<code>DesignationArea</code> 是进程单的方向箭头，必须跨两行；其余都是单行文字。</li>
+<li><code>PointIndex="int"</code>：当 <code>Type</code> 为 <code>Point</code>、<code>ETOP</code> 或 <code>PCL</code> 之一时，指定航路段序号。<code>0</code> 表示最后一个已飞越的航路点。</li>
+<li><code>MinLength="int"</code>：该项的最小长度。设置此值以确保区块布局计算正确。</li>
+<li><code>MaxLength="int"</code>：该项文字的最大长度。文字超过此长度时会被截断，最后一个字符替换为 <code>*</code>。</li>
+<li><code>LeftClick="enum"</code>：左键单击时执行的 <code>ClickspotTypes</code> 操作。</li>
+<li><code>MiddleClick="enum"</code>：中键单击时执行的 <code>ClickspotTypes</code> 操作。</li>
+<li><code>RightClick="enum"</code>：右键单击时执行的 <code>ClickspotTypes</code> 操作。</li>
+<li><code>FontSize="enum"</code>：文字的 <code>ASDFontSize</code> 字号，默认为 <code>Small</code>。</li>
+<li><code>Border="flags"</code>：该项周围要绘制的边框。可以用 <code>|</code> 字符组合一个或多个标志，例如 <code>Border="Left | Bottom"</code></li>
+</ul>
+<pre><code>StripItemType
+{
+    DesignationArea,
+    Callsign,
+    CPDLCStatus,
+    FlightRules,
+    TAS,
+    RFL,
+    Point,
+    AssignedSSR,
+    AircraftType,
+    PRL,
+    CFL,
+    ETOP,
+    ControllingSector,
+    ATD,
+    Destination,
+    Runway,
+    CoordinationStatus,
+    XFL,
+    PCL,
+    FDRState,
+    OtherInfo,
+    GlobalOpsInfo,
+    LocalOpsInfo,
+    Gate,
+    SIDSTAR,
+    WakeTurbCategory,
+    Departure,
+    ETD,
+    ExitBeacon,
+    ExitETO,
+    EntryBeacon,
+    EntryETO,
+    HoldPoint,
+    PDCStatus,
+    LabelData,
+    ETA,
+    FlightType,
+    PerformanceCategory
+}
+</code></pre>
+<pre><code>ClickspotTypes
+{
+    Label_Field18_Popup,
+    Label_SAR_Popup,
+    Label_PRL_Popup,
+    Label_CFL_Popup,
+    Strip_CFL_Expand,
+    Strip_Select,
+    Strip_Cock,
+    Strip_State,
+    Strip_Controller,
+    Strip_Extend,
+    Strip_ATD,
+    Strip_SIDSTAR,
+    Strip_SIDSTAR_Expand,
+    Strip_Point,
+    Strip_Point_Expand,
+    Strip_Point_DCT,
+    Strip_MPR_Arm,
+    Strip_PCL,
+    Strip_ETO,
+    Strip_GlobalOps,
+    Strip_LocalOps,
+    Strip_Delete,
+    Strip_ASSR,
+    Strip_PDC_Editor,
+    Strip_PDC_Acknowledge,
+}
+</code></pre>
+<pre><code>ASDFontSize
+{
+    XtraSmall,
+    Small,
+    Large,
+    XtraLarge
+}
+</code></pre>
+<h6 id="colours">Colours</h6>
+<p>可以在 <code>StripItem</code> 中添加一个 <code>Colours</code> 元素，覆盖该项的默认颜色。它具有以下属性，每个值都是 Colours.XML 中定义的颜色 ID：</p>
+<ul><li><code>Colour="enum"</code>：项的文字颜色</li>
+<li><code>BackColour="enum"</code>：项的背景颜色</li>
+<li><code>BorderColour="enum"</code>：项的边框颜色</li>
+<li><code>P1Colour="enum"</code>：P1 告警有效时项的背景颜色</li>
+<li><code>P2Colour="enum"</code>：P2 告警有效时项的文字颜色</li>
+<li><code>P3Colour="enum"</code>：P3 告警有效时项的文字颜色</li>
+<li><code>P4Colour="enum"</code>：P4 告警有效时项的文字颜色</li>
+<li><code>P1BackColour="enum"</code>：P1 告警有效时项的背景颜色</li>
+<li><code>P2BackColour="enum"</code>：P2 告警有效时项的背景颜色</li>
+<li><code>P3BackColour="enum"</code>：P3 告警有效时项的背景颜色</li>
+<li><code>P4BackColour="enum"</code>：P4 告警有效时项的背景颜色</li>
+<li><code>P1BorderColour="enum"</code>：P1 告警有效时项的边框颜色</li>
+<li><code>P2BorderColour="enum"</code>：P2 告警有效时项的边框颜色</li>
+<li><code>P3BorderColour="enum"</code>：P3 告警有效时项的边框颜色</li>
+<li><code>P4BorderColour="enum"</code>：P4 告警有效时项的边框颜色</li>
+</ul>
+<h5 id="stripitemseparator">StripItemSeparator</h5>
+<p>StripItemSeparator 是一种特殊的空白 StripItem，用于在一行中插入空白。它唯一有效的属性是 <code>MinLength="int"</code>。</p>
