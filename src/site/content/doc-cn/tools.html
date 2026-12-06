@@ -1,0 +1,142 @@
+<h3 id="overview">概述</h3>
+<p>本页介绍用于操作 vatSys 显示和航空器航迹的各种工具。工具可以通过 Tools（工具）菜单、呼号菜单或键盘命令使用。工具的行为可能因所选航迹的类型（或未选中航迹）而有所不同。</p>
+<table><thead>
+<tr><th>缩写</th><th>使用方式</th></tr>
+</thead>
+<tbody>
+<tr><td>TM</td><td>Tools 菜单</td></tr>
+<tr><td>KC</td><td>键盘命令</td></tr>
+<tr><td>CM</td><td>呼号菜单</td></tr>
+</tbody>
+</table>
+<p><a href="settings.html#keyboard">键盘命令</a>可在此处查看。</p>
+<h3 id="velocity-vectors">Velocity Vectors（速度矢量）</h3>
+<p><code>TM</code></p>
+<p>速度矢量根据推算的地速和地面航迹，显示雷达/ADS-B 航迹在<em>一定时间</em>后预计所处的位置。所有监视航迹都会按所选的时间范围显示一条<em>直线</em>，线上标有每分钟的间隔。</p>
+<table><thead>
+<tr><th>Velocity Vector</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><img src="img/vv_range.png" alt="范围"></td><td><strong>Range（范围）：</strong>一组以<em>分钟</em>为单位的选项，默认为 2</td></tr>
+</tbody>
+</table>
+<h3 id="short-route-probe">Short Route Probe（短程航路探测）</h3>
+<p><code>TM</code></p>
+<p>短程航路探测（SRP）功能从航空器航迹沿飞行计划航路投射一条线。要使用 SRP，该航迹必须是飞行计划航迹或<em>已相关</em>的雷达/ADS-B 航迹。SRP 可以显示为<em>时间值</em>或<em>距离值</em>。选中<em>单架</em>航空器后按 SRP 对应的按键（默认为小键盘乘号键）即可开启。要<em>全局</em>显示（所有航空器），请在 SRP 下拉选项中单击“Default On”。</p>
+<table><thead>
+<tr><th>Short Route Probe</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><img src="img/srp_time.png" alt="时间"> <img src="img/srp_time01.png" alt="时间列表"></td><td><strong>Time（时间）：</strong>一组以<em>分钟</em>为单位的选项，默认为 5</td></tr>
+<tr><td><img src="img/srp_distance.png" alt="距离"> <img src="img/srp_distance01.png" alt="距离列表"></td><td><strong>Distance（距离）：</strong>一组以<em>海里</em>为单位的选项</td></tr>
+<tr><td><img src="img/srp_default.png" alt="默认开启"></td><td><strong>Default On（默认开启）：</strong><em>全局</em>启用 SRP（所有航空器）</td></tr>
+</tbody>
+</table>
+<h3 id="history-trails">History Trails（历史尾迹）</h3>
+<p><code>TM</code></p>
+<p>历史尾迹显示每条航迹<em>过去</em>的雷达/ADS-B 更新位置，最多可选 9 个过去的更新。</p>
+<table><thead>
+<tr><th>History Trails</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><img src="img/ht_range.png" alt="范围"></td><td><strong>Range（范围）：</strong>最多 9 个过去位置更新的选项，默认为 5</td></tr>
+</tbody>
+</table>
+<h3 id="fpasd">FPASD</h3>
+<p><code>TM</code></p>
+<p>飞行计划空中态势显示（Flight Plan Air Situation Display）用于切换是否在 ASD 上显示飞行计划航迹，默认开启。</p>
+<p>如果取消选择，则只显示雷达 / ADS-B 航迹，进程单不受影响。</p>
+<h3 id="extended-labels">Extended Labels（扩展标牌）</h3>
+<p><code>TM</code></p>
+<p>扩展标牌用于全局切换标牌中扩展标牌行（如已定义）的显示，适用于状态至少为通告（Announced）的航迹。</p>
+<img src="img/ext_labels.PNG" alt="扩展标牌">
+<p>也可以通过<a href="tracks.html#track-label">标牌点击区域</a>逐个切换扩展标牌。</p>
+<h3 id="shared-labels">Shared Labels（分时标牌）</h3>
+<p><code>TM</code></p>
+<p>Shared Labels 用于切换分时标牌数据行的显示，默认关闭。</p>
+<p>开启后，包含分时数据行的空中和地面航迹标牌会每 4 次显示更新（2.4 秒）交替显示不同信息。</p>
+<h3 id="ssr-callsigns">SSR Callsigns（SSR 编码代替呼号）</h3>
+<p><code>TM</code></p>
+<p>SSR Callsigns 会显示航空器正在发送的 SSR 编码，而不是其呼号。开启后为<em>全局</em>显示（所有航空器标牌）。</p>
+<h3 id="disable-filters">Disable Filters（停用过滤器）</h3>
+<p><code>TM, KC</code></p>
+<p>停用当前所有过滤器（高度、机场）。</p>
+<h3 id="filters">Filters（过滤器）</h3>
+<p><code>TM</code></p>
+<p>过滤器会根据指定的高度范围隐藏无关航迹的航空器标牌，以减少标牌杂乱。</p>
+<table><thead>
+<tr><th>Filters</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><img src="img/ll_filter.png" alt="下限"></td><td><strong>Lower Level（下限）：</strong>以 3 位数字选择可见的最低高度</td></tr>
+<tr><td><img src="img/ul_filter.png" alt="上限"></td><td><strong>Upper Level（上限）：</strong>以 3 位数字选择可见的最高高度</td></tr>
+</tbody>
+</table>
+<h3 id="inhibited-list">Inhibited List（已抑制列表）</h3>
+<p><code>TM</code></p>
+<p>已抑制列表显示已被抑制的飞行计划。从列表中选择某个飞行计划即可解除对它的抑制。</p>
+<h3 id="graphic-reroute">Graphic Reroute（图形化改航）</h3>
+<p><code>KC, CM</code></p>
+<p>图形化改航是一项交互功能，可以在 ASD 上直接画出许可的航路。</p>
+<p>改航可以从航空器航迹或任何一个下游的飞行计划航路点开始。之后每次<code>左键单击</code>都会向改航中添加航路点；如果光标附近没有航路点，则添加经纬度位置。连接到某个下游航路点或目的地机场时，改航会直接完成，无需确认。</p>
+<p><code>中键单击</code>会取消正在进行的改航，航路不变。</p>
+<h3 id="user-position-report-upr">User Position Report（UPR，用户位置报告）</h3>
+<p><code>KC</code></p>
+<p>用户位置报告会为未相关的 FDR 更新航路预计时间，把飞行计划航迹放到鼠标光标所在位置。执行按键命令前，光标必须位于航路上的目标点（向前或向后均可）。使用此功能后有 5 秒的冷却时间，以减少通过网络发送的同步消息数量。</p>
+<h3 id="quick-tag">Quick Tag（快速标记）</h3>
+<p><code>TM, CM</code></p>
+<p>快速标记可以给未相关的雷达/ADS-B 航迹加上标牌，仅在你的客户端本地生效。之后无需操作飞行计划即可使用部分标牌功能。添加快速标记时会分配一个独立的 SSR 编码，以便航空器离开监视覆盖后能重新相关。航迹解除相关 5 分钟后，快速标记会自动移除。</p>
+<table><thead>
+<tr><th>Quick Tag</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><img src="img/qt_add_remove.png" alt="添加或移除"></td><td><strong>Add or Remove（添加或移除）：</strong>按所选项调整标牌</td></tr>
+</tbody>
+</table>
+<h3 id="bearing-and-range-line">Bearing and Range Line（方位距离线）</h3>
+<p><code>TM, KC</code></p>
+<p>方位距离工具显示以度为单位的方位（仅当当前席位有定义时为磁方位）、距离（地面态势显示中以米为单位，其他情况以海里为单位），锚定在航迹上时还显示以分钟为单位的剩余时间。两端都锚定时，剩余时间以 4 位 UTC 时间给出。</p>
+<table><thead>
+<tr><th>Bearing and Range</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td><img src="img/bearing_range01.PNG" alt="方位距离工具 1"></td><td><img src="img/bearing_range02.png" alt="方位距离工具 2"></td></tr>
+</tbody>
+</table>
+<h3 id="conflict-area">Conflict Area（冲突区域）</h3>
+<p><code>TM, KC</code></p>
+<p>冲突区域工具用于确定两条飞行计划航路存在侧向冲突的区域。选中一条航迹，再单击另一条。下拉列表中的数值在当前 Profile 中定义，对应两条航路之间所需的最小侧向间隔。成功算出冲突区域后，会显示该区域以及两架航空器的进入和离开时间。</p>
+<img src="img/latc.png" alt="冲突区域">
+<p>要清除已显示的冲突区域，<code>中键单击</code>进入/离开点处的任意一个呼号时间标签。</p>
+<h3 id="closest-approach">Closest Approach（最近接近）</h3>
+<p><code>TM, KC</code></p>
+<p>最近接近工具显示两条<em>飞行计划</em>轨迹距离最近的点。选中一条航迹，再单击另一条，即可显示最近接近轨迹。</p>
+<p><strong>注意：</strong>虽然监视数据会用于更新飞行计划轨迹，但此工具<strong>不</strong>使用当前的雷达/ADS-B 数据。</p>
+<img src="img/closest_app01.PNG" alt="最近接近">
+<p>要清除已显示的最近接近点，<code>中键单击</code>文字标签即可。</p>
+<h3 id="disable-grib-winds">Disable GRIB Winds（停用 GRIB 风）</h3>
+<p><code>TM, KC</code></p>
+<p>Disable GRIB Winds 用于针对单个飞行计划停用 GRIB 风和温度。必须先选中一条航迹才能使用此功能。</p>
+<p>也可以在<a href="settings.html#grib-winds">设置菜单</a>中全局停用 GRIB 风。</p>
+<h3 id="selcal">SELCAL</h3>
+<p><code>TM</code></p>
+<p>SELCAL（选择呼叫）会打开 SELCAL 窗口，用于发送 HF/VHF SELCAL 音调。如果所选航迹的飞行计划中有 SELCAL 编码，窗口会以该值初始化。</p>
+<img src="img/selcal.png" alt="SELCAL">
+<p>手动输入编码时，系统会尝试从当前飞行计划列表中解析出对应呼号。</p>
+<h3 id="send-contact-me">Send Contact Me（发送“联系我”）</h3>
+<p><code>TM, KC</code></p>
+<p>Contact Me 会直接向飞行员发送一条自动私信，要求其在你所选的某个频率上联系你。</p>
+<img src="img/contact_me01.png" alt="Contact Me">
+<p>此功能也有对应的<a href="settings.html#key-tools">键盘命令</a>。</p>
+<h3 id="request-break">Request Break（请求休息）</h3>
+<p><code>TM</code></p>
+<p>Request Break 用于切换向周边管制员显示的休息（break）指示。</p>
+<img src="img/break.PNG" alt="休息指示">
+<h3 id="show-vis-centers">Show Vis Centers（显示可见中心点）</h3>
+<p><code>TM</code></p>
+<p>Show Vis Centers 显示当前设置的网络可见中心点。显示会自动超时消失，无法手动移除。</p>
+<h3 id="add-text-area">Add Text Area（添加文本区域）</h3>
+<p><code>TM, KC</code></p>
+<p>Add Text Area 会在态势显示上新建一个文本区域，仅在你的客户端本地显示。填写文本后按 Enter 完成。</p>
+<img src="img/wx_text.PNG" alt="天气文本">
+<p><code>右键单击</code>并拖动可将文本移到其他位置，<code>中键单击</code>可删除。</p>

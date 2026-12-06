@@ -1,0 +1,56 @@
+<h3 id="overview">概述</h3>
+<p>收到的飞行计划会被解析并处理为飞行数据记录（Flight Data Record，FDR）。</p>
+<p>除了直接操作未相关的雷达航迹之外，与航空器的所有交互都以飞行数据记录为基础。</p>
+<p>FDR 刚添加时处于第一个 FDR 状态（预激活，Preactive），之后会经历一系列状态的演变，直到不再需要为止。</p>
+<h3 id="states-and-evolution">状态及其演变</h3>
+<table><thead>
+<tr><th>缩写</th><th>状态</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td>PREA</td><td>Preactive（预激活）</td><td><strong>初始</strong>状态。管制扇区被设为航班进入的第一个扇区，或按 Profile 数据集中的定义设置；但任何人都可以激活或修改该 FDR。</td></tr>
+<tr><td>COOR</td><td>Coordinated（已协调）</td><td>已完成初次激活。管制扇区被设为执行激活的扇区，除非由塔台（TWR）席位激活。激活会为航路第一个点生成初始协调预计时间。此时 FDR 可以与雷达航迹相关，也可以执行起飞。之后只有管制扇区可以修改该 FDR。</td></tr>
+<tr><td>HND</td><td>Handover First（首次移交）</td><td>已记录起飞时间并更新航路预计时间。系统向管制扇区提出首次移交。如果起飞发生在执行激活的扇区内，该移交会被自动接受。</td></tr>
+<tr><td>CONT</td><td>Controlled（受控）</td><td>已起飞的 FDR 已被接受，只有管制扇区可以对其进行操作。</td></tr>
+<tr><td>HND</td><td>Handover（移交）</td><td>管制扇区之间已提出移交。</td></tr>
+<tr><td>UCTL</td><td>Uncontrolled（无人管制）</td><td>已起飞的 FDR 被移交给“无”（none）。此状态下任何人都可以接受管辖并成为管制扇区。</td></tr>
+<tr><td>INHI</td><td>Inhibited（已抑制）</td><td>该 FDR 已在本地被抑制。处理仍会进行，但进程单和航迹不再显示。此状态下任何人都可以接受管辖并成为管制扇区。</td></tr>
+<tr><td>FIN</td><td>Finished（已结束）</td><td>已起飞的 FDR 被取消后的<strong>最终</strong>状态。雷达在所分配的进场跑道上方更新时会自动取消 FDR。此后该 FDR 不可再用，如需恢复必须重新创建。</td></tr>
+<tr><td>NACT</td><td>Inactive（未激活）</td><td>预激活的 FDR 已被取消。该 FDR 不会生成进程单或航迹，但可以通过重新录入预计起飞时间（ETD）恢复。</td></tr>
+</tbody>
+</table>
+<h3 id="activation">激活</h3>
+<p>FDR 可以通过航空器进程单或飞行计划窗口激活。</p>
+<p>离场点的初始预计时间设为当前时间加 10 分钟；也可以在飞行计划窗口中为任意航路点手动录入预计时间。</p>
+<p>TWR、GND 或 DEL 席位在激活时不会改变所分配的管制扇区。</p>
+<p>非 vatSys 用户的管制员可以把标牌运行数据（Label Op Data，即 scratchpad）短暂设为 TAXI、PUSH 或 DEPA 来激活 FDR。在 EuroScope 中，可通过航空器列表的 Flight status 项完成。</p>
+<h3 id="radar--ads-b-coupling">雷达 / ADS-B 相关</h3>
+<p>当状态为 COOR、HND、CONT、UCTL 或 INHI 时，FDR 可以自动与雷达或 ADS-B 航迹相关。</p>
+<p>雷达 / ADS-B 航迹满足以下条件时可以自动相关：</p>
+<ul><li>正在应答所分配的编码（MODE A/C 雷达），或</li>
+<li>其 Flight ID（呼号）与 FDR 呼号一致（MODE S/ADS-B），并且</li>
+<li>距 FDR 航路不超过 7 海里，并且</li>
+<li>地速不低于该机型所定义的起飞速度</li>
+</ul>
+<p>可以通过飞行计划窗口手动相关或解除相关 FDR。手动相关<strong>仅在你的客户端本地生效</strong>。手动相关会停用自动相关功能，直到在飞行计划窗口中重新启用。</p>
+<p>首次相关时，如果没有起飞时间（ATD），系统会计算并录入一个起飞时间。</p>
+<h3 id="automatic-position-reporting">自动位置报告</h3>
+<p>已与雷达 / ADS-B 相关的 FDR 会根据当前监视航迹的位置，定期更新航路预计时间和已飞越航路点的序号。如果航迹处于 RAM（航路符合性监视，Route Adherence Monitor）状态，则此功能停用。</p>
+<h3 id="trajectory-calculation">轨迹计算</h3>
+<p>创建和修改 FDR 时，系统会沿 FDR 航路计算一条四维（4D）轨迹。</p>
+<p>垂直变化（爬升/下降）使用航空器性能数据计算，平飞段使用飞行计划中的 TAS，并结合 GRIB 预报的风和温度。</p>
+<p>当计算出的轨迹进入某扇区的空域范围时，系统会确定航迹状态，并向该扇区“发出”（post）进程单。</p>
+<h3 id="shared-data">共享数据</h3>
+<p>由于没有作为飞行数据处理器的中央服务器，每个客户端都必须尽力同步每个 FDR 中的数据。<em>大多数</em> FDR 字段都是共享的，包括但不限于：</p>
+<ul><li>FDR 激活</li>
+<li>航路预计时间</li>
+<li>CFL（包括高度块）</li>
+<li>分配的 SSR 编码</li>
+<li>标牌运行数据（Scratchpad）</li>
+<li>全局运行数据（Global Op Data）</li>
+</ul>
+<p><strong>不</strong>共享的字段：</p>
+<ul><li>绕飞天气（Weather diversion）</li>
+<li>搜救计时器（SAR Timer）</li>
+<li>手动相关</li>
+<li>飞行员报告高度</li>
+</ul>

@@ -1,0 +1,53 @@
+<h3 id="overview">概述</h3>
+<p>Windows（窗口）菜单用于管理你想看到的窗口及其类型。</p>
+<img src="img/menu_window.png" alt="窗口菜单">
+<p>在屏幕上移动窗口后，vatSys 会记住它的位置，下次启动程序时窗口应当会在同一位置打开。</p>
+<h3 id="arrival-list">Arrival List（进场列表）</h3>
+<p>进场列表窗口显示飞往所选机场的 FDR。选择 <code>Arrival List -&gt; Open New</code>，在输入框中输入 ICAO 代码并按键盘上的 <code>ENTER</code>，即可为任意机场打开进场列表。可以同时打开多个进场列表。</p>
+<p>打开进场列表后，所有进场航空器都显示在蓝色分隔线上方（见下图）。</p>
+<img src="img/arrival_list_default.png" alt="进场列表默认状态">
+<p>该列表通常由流量管制员用来展示某机场的进场排序，但你可以随意拖动列表中的 FDR 调整顺序。进场列表会考虑飞行计划航迹，因此在 FDR 中分配合适的 STAR 之前，预计落地时间（ETA）都不准确。流量管制员可以单击进程单右侧添加备注（详见 Tips 页面）。这些备注也可以在飞行计划进程单（Jurisdiction 窗口）中修改。</p>
+<p>所有备注以及进场列表中 FDR 的顺序都会在各 vatSys 客户端之间同步。</p>
+<img src="img/arrival_list_moved_note.png" alt="调整顺序并添加备注后的进场列表">
+<h3 id="ground-window">Ground Window（地面窗口）</h3>
+<p>地面窗口显示机场场面监视雷达（SMR）探测到的所有地面活动。该雷达要求航空器在移动时以及推出前不久始终将应答机置于 <code>Mode C</code>。地面窗口可以旋转，使其如同从真实塔台位置观看一样（是否提供由数据制作者决定）。</p>
+<p>从下拉列表中选择 ICAO 代码即可选择要查看的机场。可以同时打开多个地面窗口。</p>
+<img src="img/ground_default.png" alt="地面窗口默认状态">
+<p>如果已定义滑行道编号，可以在列表中选择对应菜单项显示。</p>
+<img src="img/ground_taxi.png" alt="显示滑行道">
+<p>如果航空器未开启 Mode C 或未应答所分配的编码，它会显示为橙色菱形。</p>
+<img src="img/ground_bad.png" alt="未正确应答的航空器">
+<p>如果航空器已开启 Mode C 并应答所分配的编码，则会显示其呼号。</p>
+<img src="img/ground_good.png" alt="正确应答的航空器">
+<p>飞越的航空器在 SMR 上显示为紫色航迹。</p>
+<h3 id="air-window">Air Window（空中窗口）</h3>
+<p>空中窗口用于打开额外的空中态势显示（ASD）。从下拉列表中选择要查看的席位，并按常规方式调整地图（见地图文档）。可以同时打开多个 ASD。</p>
+<h3 id="atis-window">ATIS Window（ATIS 窗口）</h3>
+<p>所有 ATIS 管理都在 ATIS 窗口中进行。</p>
+<img src="img/menu_atis.png" alt="ATIS 菜单">
+<p>要编辑或创建 ATIS，单击 <code>Editor</code>，将打开 ATIS 编辑器窗口。</p>
+<img src="img/window_atis.png" alt="ATIS 窗口">
+<p>先输入要开设 ATIS 的机场 ICAO 代码。频率（如果数据 Profile 中有定义）会自动填入。单击 Create。</p>
+<p>选择播报所用的语音、语速（标准为 medium），如果 METAR 尚未加载，单击 Load METAR。使用适当的缩写录入 ATIS 内容——这些缩写可以由你所在分部在 Profile 中定义，可在本地《空中交通服务手册》（Manual of Air Traffic Services）中查到。</p>
+<p>单击 Next 按钮，ATIS 代码字母会递增到下一个字母。</p>
+<p>单击 Save 保存 ATIS。<br>单击 Listen 试听 ATIS。</p>
+<p>准备好后，单击 Broadcast 即可在 VATSIM 上播放你的 ATIS。</p>
+<p>风分量计算（wind calc）窗口可以帮你计算侧风分量（如适用）。</p>
+<p>vatSys 会持续监听 METAR 更新。如果检测到内容有变化的新 METAR，你会听到 <code>DONG DING</code> 提示音，ATIS 窗口会以黄色闪烁。</p>
+<img src="img/menu_atis_new.png" alt="ATIS 有新内容">
+<p>相关变化会以黄色高亮，ATIS 代码字母会自动递增。如要接受变化，单击 Save 后再单击 Broadcast；如不接受，单击 Cancel，ATIS 将保持不变。</p>
+<img src="img/window_atis_new.png" alt="ATIS 窗口中的更新内容">
+<p>要查看你的（或其他人的）ATIS，在 Window 菜单中单击 <code>ATIS -&gt; Request</code>，然后输入机场 ICAO 代码。ATIS 窗口会打开并以文本形式显示当前 ATIS。内容会自动更新，有变化的信息前会标有 <code>+</code>。</p>
+<img src="img/atis_view.png" alt="查看 ATIS">
+<h3 id="flight-plan-window">Flight Plan Window（飞行计划窗口）</h3>
+<p>飞行计划窗口用于创建和编辑飞行计划。输入呼号并按键盘上的 <code>RETURN</code> 即可搜索飞行计划。如果某位用户还没有提交飞行计划，你也可以替其创建。</p>
+<img src="img/flight_plan_blank.png" alt="空白飞行计划">
+<p>搜索有效呼号，或在屏幕上的标牌中点击查看飞行计划后，飞行计划窗口会被填充。</p>
+<img src="img/flight_plan_filled.png" alt="已填充的飞行计划">
+<p>如果需要通过此窗口修改飞行计划（不推荐，但有时不得不这样做），单击 Modify 即可编辑所有字段。修改完成后，按 <code>RETURN</code> 保存更改。</p>
+<img src="img/flight_plan_edit.png" alt="编辑飞行计划">
+<p>你还可以在这里编辑 CFL、跑道、SID/STAR 等项目，查看飞行计划的归属和状态，以及激活、取消激活或起飞 FDR。</p>
+<h3 id="strip-windows">Strip Windows（进程单窗口）</h3>
+<p>可以通过这些菜单项打开各个进程单窗口。</p>
+<p>进程单的说明<a href="strips.html">见此处</a>。</p>
+<img src="img/strip_windows.png" alt="进程单窗口">

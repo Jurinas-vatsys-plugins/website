@@ -11,6 +11,7 @@ import pluginCards from "./pages/plugin-cards.ts";
 import detail from "./pages/detail.ts";
 import helpNote from "./pages/help-note.ts";
 import docs from "./pages/docs.ts";
+import docCn from "./pages/doc-cn.ts";
 import downloadMenu from "./pages/download-menu.ts";
 import reveal from "./base/reveal.ts";
 import icons from "./base/icons.ts";
@@ -21,7 +22,7 @@ export const stylesheets = {
   /** Every page. Breakpoint overrides come last so they win over the sections above them. */
   "css/style.css": [
     fonts, tokens, reset, header, buttons, tiles,
-    footer, home, pluginCards, detail, helpNote, docs, downloadMenu, reveal, icons,
+    footer, home, pluginCards, detail, helpNote, docs, docCn, downloadMenu, reveal, icons,
     phone, reducedMotion,
   ],
 } satisfies Record<string, string[]>;

@@ -1,0 +1,4 @@
+<h3 id="overview">概述</h3>
+<p>可以通过编写插件，把功能扩展到 <a href="dpk.html">DPK</a> 所能覆盖的范围之外。目前插件能实现的扩展包括：添加自定义航迹标牌项，以及创建并显示自定义窗口。</p>
+<p>插件可以用 C# 编写：添加对 <code>vatSys.exe</code> 的引用，实现其中公开的 <code>vatsys.Plugin.IPlugin</code> 接口即可。vatSys 会尝试加载当前所用 <strong>Profile 目录</strong>下 <code>/Plugins/</code> 中的所有插件。</p>
+<p>示例插件<a href="https://github.com/vatSys/PBNCapPlugin" target="_blank" rel="noopener noreferrer">见此处</a>。</p>

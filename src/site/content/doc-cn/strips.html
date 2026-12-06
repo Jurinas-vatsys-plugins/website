@@ -1,0 +1,66 @@
+<h3 id="overview">概述</h3>
+<p>进程单是你快速获取重要信息、管理飞行数据记录（FDR）的窗口。航空器飞行计划的所有常规功能都可以通过进程单上的点击区域完成。本页介绍进程单的结构、其中包含的信息，以及 FDR 日常操作中可用的功能。</p>
+<h3 id="setup">设置</h3>
+<p>选择席位时，进程单设置会按 Profile 数据集中的定义完成配置。</p>
+<img src="img/sstp.png" alt="进程单设置窗口">
+<p>可以在<a href="settings.html#strips">进程单设置窗口</a>中更改进程单设置。</p>
+<p>进程单模式与排序模式的说明<a href="settings.html#strips">见此处</a>。</p>
+<h3 id="windows">窗口</h3>
+<p>进程单窗口包含状态为预激活（Preactive）或更高的航迹的进程单。也就是说，所有进入所选管制扇区之一、或以其他方式处于你管辖下的航空器，都会显示一张进程单。进程单颜色与对应的航迹状态一致。</p>
+<p>所选的进程单模式决定了可显示哪类进程单窗口。</p>
+<h4 id="beacon">Beacon（定位点）</h4>
+<p>定位点进程单窗口按所定义的导航台、航路点或机场来组织。航路中包含所定义点、且状态至少为预激活的航班会出现在对应窗口中；如果航路不含其中任何一个点，则出现在通用的 OTHER 进程单窗口中。</p>
+<img src="img/adep.png" alt="ADEP 进程单窗口">
+<p>OTHER 进程单窗口在有进程单时自动显示，为空时自动隐藏。</p>
+<h4 id="state">State（状态）</h4>
+<p>状态进程单窗口按当前航迹状态（Preactive、Announced 等）来组织。</p>
+<img src="img/state.png" alt="状态进程单窗口">
+<p>状态改变时，进程单会在窗口之间移动。此模式下不使用 OTHER 进程单窗口。</p>
+<h3 id="selection">选择</h3>
+<p>进程单与航迹的选择是同步的：选中一张进程单会选中对应航迹，反之亦然。被选中的进程单会滚动到可见位置（此时禁止滚动）。</p>
+<p><code>左键单击</code>航空器方向指示（三角形、菱形）栏可切换选择。</p>
+<h3 id="extension">展开</h3>
+<p>单张进程单可以展开以显示更多信息。</p>
+<img src="img/extend.png" alt="展开的进程单">
+<p><code>中键单击</code>呼号栏可切换进程单的展开状态。</p>
+<h3 id="cocking">偏移</h3>
+<p>单张进程单可以在其窗口内向右偏移（cock）。</p>
+<img src="img/cock.png" alt="偏移的进程单">
+<p><code>右键单击</code>航空器方向指示栏可切换偏移。</p>
+<h3 id="hiding">隐藏</h3>
+<p>单张进程单可以隐藏不显示。</p>
+<p><code>中键单击</code>航空器方向指示栏可将其隐藏。</p>
+<p>已隐藏的进程单可以在<a href="settings.html#restore-hidden-strips">设置菜单</a>中恢复。</p>
+<h3 id="fields">字段</h3>
+<img src="img/strip.png" alt="进程单字段">
+<table><thead>
+<tr><th>字段</th><th>内容</th><th>操作</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>航空器方向指示。菱形或三角形符号，三角形指向飞行方向。进程单被选中时为实心</td><td><code>左键单击</code>选中/取消选中航迹。<code>中键单击</code>隐藏进程单。<code>右键单击</code>偏移进程单。</td></tr>
+<tr><td>2</td><td>管制扇区缩写</td><td><code>左键单击</code>打开移交菜单</td></tr>
+<tr><td>3</td><td><a href="fdr.html#states-and-evolution">FDR 状态</a>缩写</td><td>若为 PREA，<code>左键单击</code>激活 FDR。</td></tr>
+<tr><td>4</td><td>呼号</td><td><code>左键单击</code>打开呼号菜单。<code>中键单击</code>展开进程单。</td></tr>
+<tr><td>5</td><td>分配的 SSR 编码</td><td><code>左键单击</code>打开 SSR 菜单。</td></tr>
+<tr><td>a</td><td>CPDLC 状态指示，取值见航空器标牌</td><td><code>左键单击</code>打开 CPDLC 编辑窗口。</td></tr>
+<tr><td>b</td><td>VFR 指示</td><td></td></tr>
+<tr><td>6</td><td>机型</td><td></td></tr>
+<tr><td>7</td><td>实际起飞时间</td><td><code>左键单击</code>打开 ATD 菜单。</td></tr>
+<tr><td>8</td><td>目的地</td><td></td></tr>
+<tr><td>9</td><td>计划巡航真空速（TAS）</td><td></td></tr>
+<tr><td>10</td><td>分配的离场或进场跑道</td><td><code>左键单击</code>打开 RWY 菜单。</td></tr>
+<tr><td>11</td><td>分配的 SID 或 STAR</td><td><code>左键单击</code>打开 SID/STAR 菜单。<code>右键单击</code>显示全称。</td></tr>
+<tr><td>c</td><td>PDC 状态指示。符合 PDC 条件时为 <code>^</code>，已发送为 <code>→</code>，已确认为 <code>✓</code></td><td><code>左键单击</code>打开 CPDLC 编辑窗口（PDC）。<code>中键单击</code>切换确认状态。</td></tr>
+<tr><td>12</td><td>申请的飞行高度层</td><td></td></tr>
+<tr><td>13</td><td>许可的飞行高度层（CFL）</td><td><code>左键单击</code>打开 CFL 窗口。<code>右键单击</code>显示高度块。</td></tr>
+<tr><td>14</td><td>飞行员报告高度（PRL）</td><td><code>左键单击</code>打开 PRL 窗口。</td></tr>
+<tr><td>15</td><td>航路点名称</td><td><code>左键单击</code>打开航路点菜单。<code>中键单击</code>切换 MPR 告警激活。<code>右键单击</code>显示全称。</td></tr>
+<tr><td>16</td><td>航路点预计时间</td><td><code>左键单击</code>打开 PETO 窗口。</td></tr>
+<tr><td>17</td><td>航路点轨迹高度</td><td></td></tr>
+<tr><td>18</td><td>航路点预计时间<strong>（已录入 PETO 或 ATO）</strong></td><td><code>左键单击</code>打开 PETO 窗口。</td></tr>
+<tr><td>19</td><td>航路点名称<strong>（MPR 已待命）</strong></td><td><code>左键单击</code>打开航路点菜单。<code>中键单击</code>切换 MPR 告警激活。<code>右键单击</code>显示全称。</td></tr>
+<tr><td>20</td><td>筛选后的 FDR 备注</td><td><code>左键单击</code>打开飞行计划窗口。</td></tr>
+<tr><td>21</td><td>全局运行数据（Global Ops Data）栏，所有管制员共享</td><td><code>左键单击</code>录入数据。</td></tr>
+<tr><td>22</td><td>本地运行数据（Local Ops Data）栏，仅本客户端</td><td><code>左键单击</code>录入数据。</td></tr>
+</tbody>
+</table>

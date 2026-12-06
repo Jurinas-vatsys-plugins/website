@@ -1,0 +1,31 @@
+<h3 id="overview">概述</h3>
+<p>本页将带你了解处理一架典型航班所需的人机界面（HMI）操作。为简单起见，假设你正在担任一个区域（Centre）席位，并对几个机场提供自上而下（top down）的管制服务。</p>
+<p>基本步骤如下：</p>
+<blockquote><p>飞行员提交飞行计划 -&gt; vatSys 创建飞行数据记录（FDR）</p></blockquote>
+<blockquote><p>飞行员申请放行 -&gt; 管制员“激活”（activate）该 FDR 并录入放行数据</p></blockquote>
+<blockquote><p>飞行员起飞 -&gt; 若在雷达覆盖内，FDR 会自动相关（couple）；若不在，则由管制员记录起飞</p></blockquote>
+<blockquote><p>航班继续飞行 -&gt; 管制员随时更新 FDR 中的许可高度、航路、SID/STAR 等变更</p></blockquote>
+<blockquote><p>飞行员抵达 -&gt; 若在雷达覆盖内，FDR 会在落地时自动结束；若不在，则由管制员手动“结束”（finish）FDR</p></blockquote>
+<h3 id="flight-data-record-fdr-and-strips">飞行数据记录（FDR）与进程单</h3>
+<p>飞行数据记录是根据飞行员的飞行计划推算出的一份信息记录。</p>
+<p>处理航班时 FDR 并非必需，但它会同步与飞行计划相关的数据，确保所有人掌握的信息一致。</p>
+<p>你与 FDR 打交道的主要方式是飞行进程单（Strip）。更全面（也更慢）的方式是通过飞行计划窗口（Flight Plan Window）。</p>
+<p>每当创建一个 FDR，vatSys 都会检查该航班是否与你负责的空域有关。如果有关，你就会看到该 FDR 的一张进程单。进程单初始为“预激活”（Preactive，白色）状态。</p>
+<blockquote><p>飞行员第一次呼叫时，你应该查看的就是这些进程单。</p></blockquote>
+<h3 id="activating-a-fdr">激活 FDR</h3>
+<p>飞行员申请放行时，找到对应的预激活进程单。</p>
+<p>对于进近/离场（APP/DEP）席位，它通常位于对应所服务主要机场的“ADEP XXXX”窗口中；对于区域（CTR）席位，它位于“Preactive”窗口中。</p>
+<blockquote><p>要激活 FDR，可以左键单击进程单左下角的“State”（状态）标识，或在呼号下拉菜单中选择“activate”。</p></blockquote>
+<img src="img/strip_activate.png" alt="激活 FDR">
+<p>如果不小心激活了 FDR，可以在飞行计划窗口中将其恢复为预激活状态。</p>
+<h3 id="active-fdrs">已激活的 FDR</h3>
+<p>FDR 激活后，状态会从预激活（白色）变为通告（Announced，蓝色）。通告状态用于显示与你相关的航空器：可能是尚未起飞的航空器（例如你已给予放行、但其仍在地面），也可能是来自其他管制员所辖扇区的航空器。</p>
+<blockquote><p>若在正确位置出现了应答正确编码的雷达航迹，已激活的 FDR 即可与之相关。</p></blockquote>
+<p>放行内容可以通过进程单、标牌（label）或飞行计划窗口录入。点击进程单上的各个格子，可以看到记录离场航班 SID、跑道（RWY）和许可高度（CFL）的选项。</p>
+<img src="img/strip_clearance.png" alt="录入放行">
+<p>起飞后，如果该航空器位于你的空域范围内，它会自动转为你的“管辖”（Jurisdiction，绿色）。管辖状态用于显示由你直接管制的航空器。</p>
+<h3 id="handoffs">移交</h3>
+<p>在呼号下拉菜单中选择“Handoff”，即可向另一名管制员提出移交。移出你空域的移交显示为橙色常亮；移入你空域的移交显示为橙色闪烁。</p>
+<h3 id="finishing-fdrs">结束 FDR</h3>
+<p>如果飞行员落地时 FDR 处于相关状态，它可能会自动结束。已结束的 FDR 不再为你显示进程单，但仍可在飞行计划窗口中查看。</p>
+<blockquote><p>要手动结束 FDR，请在呼号下拉菜单中选择“Finish”。</p></blockquote>
